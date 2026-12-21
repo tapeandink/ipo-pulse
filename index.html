@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IPOPulse India — Live IPO GMP aggregator, listing gain calculator, watchlist, and details." />
+  <meta property="og:title" content="IPOPulse India | Live IPO GMP & Profit Calculator" />
+  <meta property="og:description" content="Track live Grey Market Premium, IPO dates, and estimate listing gains for Indian IPOs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---- Skeleton loading ---- */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface) 25%, var(--card) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skeleton-text { height: 0.9rem; margin-bottom: 0.5rem; }
+    .skeleton-text.short { width: 60%; }
+    .skeleton-text.long { width: 100%; }
+    .skeleton-chip { height: 1.2rem; width: 6rem; }
+    .skeleton-btn { height: 2.2rem; width: 5rem; }
+
+    /* ---- Header ---- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand span { color: var(--green); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--primary-hover); }
+    .watch-count {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    /* ---- Hero ---- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 620px; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ---- Controls ---- */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab:hover { border-color: var(--primary); color: var(--text); }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 230px;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { outline: none; border-color: var(--primary); }
+
+    /* ---- Table view ---- */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 0.95rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: rgba(30, 41, 59, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .company-name { font-weight: 700; font-size: 0.96rem; }
+    .company-sub { font-size: 0.78rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-open { background: var(--green-bg); color: var(--green); }
+    .b-upcoming { background: var(--amber-bg); color: var(--amber); }
+    .b-closed { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .gmp-pos { color: var(--green); font-weight: 700; }
+    .gmp-neg { color: var(--red); font-weight: 700; }
+    .range-text { font-size: 0.76rem; color: var(--muted); }
+    .countdown {
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .countdown.running { color: var(--amber); }
+    .countdown.expired { color: var(--red); }
+    .apply-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .apply-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .star-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0.2rem;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .star-btn:hover { color: var(--amber); }
+    .star-btn.active { color: var(--amber); }
+
+    /* ---- Mobile card view ---- */
+    .mobile-cards {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .ipo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .card-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .card-info p { font-size: 0.78rem; color: var(--muted); }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .card-meta span { background: var(--bg); padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+    .card-actions .apply-btn { width: 100%; justify-content: center; }
+
+    /* ---- Grid lower section ---- */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .panel p.sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 1rem; flex: 1; }
+
+    /* Calculator */
+    .calc-grid { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .field label { font-size: 0.78rem; color: var(--muted); }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: center;
+      margin-top: auto;
+    }
+    .calc-results small { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .calc-results strong { font-size: 1.05rem; }
+    .calc-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; flex-shrink: 0; }
+
+    /* Brokers */
+    .broker-list { display: grid; gap: 0.65rem; }
+    .broker-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+    }
+    .broker-item strong { font-size: 0.92rem; }
+    .broker-item span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .broker-cta {
+      background: var(--green);
+      color: #062b1f;
+      padding: 0.4rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+    .empty-state .emoji { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .table-wrap { display: none; }
+      .mobile-cards { display: grid; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: auto; }
+      .nav { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+      .nav-cta { text-align: center; }
+      .calc-results { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (min-width: 769px) {
+      .mobile-cards { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">IPO<span>Pulse</span> India <span class="watch-count" id="watch-count">0 watched</span></div>
+      <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="nav-cta" target="_blank" rel="noopener">Open Demat to Apply</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Multi-Source IPO GMP & Company Dashboard</h1>
+        <p>Live aggregated Grey Market Premium (median &amp; min–max tracker range), issue prices, dates, and listing estimates in one clean view.</p>
+      </div>
+      <div class="live-pill">
+        <span class="dot"></span>
+        <span id="feed-status">Loading live feed...</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab active" data-filter="all">All IPOs</button>
+        <button class="tab" data-filter="Open">Open</button>
+        <button class="tab" data-filter="Upcoming">Upcoming</button>
+        <button class="tab" data-filter="Mainboard">Mainboard</button>
+        <button class="tab" data-filter="SME">SME</button>
+        <button class="tab" data-filter="watchlist">Watchlist ★</button>
+        <button class="tab" data-filter="brokers">Brokers</button>
+      </div>
+      <input type="text" id="search-input" class="search-box" placeholder="Search company name..." />
+      <button class="apply-btn" onclick="exportCsv('all')" style="margin-left:0.5rem;">CSV</button>
+    </div>
+
+    <!-- Desktop Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company &amp; Board</th>
+            <th>Status</th>
+            <th>Price Band</th>
+            <th>Median GMP</th>
+            <th>Est. Listing Gain</th>
+            <th>Dates</th>
+            <th>Countdown</th>
+            <th>Watch</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ipo-tbody">
+          <tr><td colspan="9" style="text-align:center;color:var(--muted);">Fetching latest IPO data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="mobile-cards" id="mobile-cards"></div>
+
+    <div class="grid-2">
+      <!-- Calculator -->
+      <div class="panel">
+        <h2>IPO Listing Gain Calculator</h2>
+        <p class="sub">Enter issue price, GMP, and lot details. Add your budget to see how many lots you can afford.</p>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="c-price">Issue Price (₹)</label>
+            <input type="number" id="c-price" value="142" oninput="calcProfit()" />
+          </div>
+          <div class="field">
+            <label for="c-gmp">Median GMP (₹)</label>
+            <input type="number" id="c-gmp" value="25" oninput="calcProfit()" />
+          </div>
+          <div class="field">
+            <label for="c-lot">Lot Size (shares)</label>
+            <input type="number" id="c-lot" value="105" oninput="calcProfit()" />
+          </div>
+          <div class="field">
+            <label for="c-lots">Number of Lots</label>
+            <input type="number" id="c-lots" value="1" min="1" oninput="calcProfit()" />
+          </div>
+          <div class="field">
+            <label for="c-budget">Your Budget (₹)</label>
+            <input type="number" id="c-budget" value="15000" oninput="calcProfit()" />
+          </div>
+        </div>
+        <div class="calc-results">
+          <div>
+            <small>Total Investment</small>
+            <strong id="r-inv">₹14,910</strong>
+          </div>
+          <div>
+            <small>Est. Profit</small>
+            <strong id="r-prof" style="color:var(--green);">₹2,625</strong>
+          </div>
+          <div>
+            <small>Est. Gain %</small>
+            <strong id="r-pct" style="color:var(--green);">+17.6%</strong>
+          </div>
+        </div>
+        <div class="calc-grid" style="margin-top:0.75rem;">
+          <div class="field">
+            <label>Max Lots Affordable</label>
+            <strong id="r-maxlots" style="font-size:1.1rem;color:var(--green);">—</strong>
+          </div>
+          <div class="field">
+            <label>Break-even GMP</label>
+            <strong id="r-breakeven" style="font-size:1.1rem;color:var(--amber);">₹0</strong>
+          </div>
+        </div>
+        <p class="calc-note">Estimates are before taxes, brokerage, STT, and other charges. GMP is unofficial and not SEBI-published.</p>
+      </div>
+
+      <!-- Broker Affiliates Section (shown on Brokers tab) -->
+      <div class="panel" id="brokers-section" style="display:none; margin-top:1rem; border:none; padding:1rem;">
+        <h3 style="margin:0 0 0.5rem 0;">Ready to Apply?</h3>
+        <div class="broker-list" style="gap:0.5rem;">
+          <div class="broker-item" style="background:var(--bg);border:1px solid var(--border);padding:0.6rem;border-radius:10px;">
+            <div><strong>Angel One</strong><span>Zero AMC 1st year · One-click IPO apply</span></div>
+            <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="broker-cta" style="width:100%;padding:0.35rem 0;text-align:center;" target="_blank" rel="noopener">Open Account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Past IPOs Section -->
+  <div id="past-ipo-section"></div>
+
+  <footer>
+    <p><strong>Data Attribution:</strong> Live GMP sample feed powered by <a href="https://gmptoday.in" target="_blank" rel="noopener">gmptoday.in</a> (CC-BY-4.0), aggregating publicly available trackers.</p>
+    <p style="margin-top:0.4rem;"><strong>Disclaimer:</strong> Grey Market Premium (GMP) is an unofficial, unregulated OTC estimate and is not published by SEBI, NSE, or BSE. All data on this website is for informational and educational purposes only and does not constitute investment advice.</p>
+  </footer>
+
+  <script>
+    // ---------- Fallback data (Dec 2026 schedule) ----------
+    // These IPOs are shown when the live API is unreachable.
+    // Remove or add entries as you like; they are only used offline.
+    const fallbackData = [
+      { name: "Anjali Labtech", board: "Mainboard", status: "Open", price_band: "₹512 – ₹539", issue_price: 539, gmp_median: 249.0, gmp_min: 245.0, gmp_max: 303.0, dates: "18 Dec – 22 Dec 2026" },
+      { name: "Eco Fuel Systems (India)", board: "SME", status: "Open", price_band: "₹102 – ₹108", issue_price: 108, gmp_median: 10.0, gmp_min: 0.0, gmp_max: 10.0, dates: "21 Dec – 23 Dec 2026" },
+      { name: "Supreet Chemicals", board: "Mainboard", status: "Upcoming", price_band: "₹134 – ₹142", issue_price: 142, gmp_median: 11.0, gmp_min: 10.0, gmp_max: 12.0, dates: "22 Dec – 24 Dec 2026" },
+      { name: "Krishna Buildspace", board: "Mainboard", status: "Upcoming", price_band: "₹129 – ₹136", issue_price: 136, gmp_median: null, gmp_min: null, gmp_max: null, dates: "22 Dec – 24 Dec 2026" },
+      { name: "Sagar Defence Engineering", board: "Mainboard", status: "Upcoming", price_band: "₹93 – ₹98", issue_price: 98, gmp_median: null, gmp_min: null, gmp_max: null, dates: "22 Dec – 24 Dec 2026" },
+      { name: "Maharaja Polyfab", board: "SME", status: "Upcoming", price_band: "₹84", issue_price: 84, gmp_median: null, gmp_min: null, gmp_max: null, dates: "22 Dec – 24 Dec 2026" },
+      { name: "Transline Technologies", board: "Mainboard", status: "Upcoming", price_band: "₹252 – ₹265", issue_price: 265, gmp_median: null, gmp_min: null, gmp_max: null, dates: "28 Dec – 30 Dec 2026" }
+    ];
+
+    // ---------- State ----------
+    let allIpos = [];
+    let currentFilter = "all";
+    const WATCH_KEY = "ipopulse-watchlist";
+    let watchlist = new Set(JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"));
+    const NOTE_KEY = "ipopulse-notes";
+    let notes = new Set(JSON.parse(localStorage.getItem(NOTE_KEY) || "[]")); // Set of "name|note" strings
+
+    // ---------- Watchlist helpers ----------
+    function saveWatchlist() {
+      localStorage.setItem(WATCH_KEY, JSON.stringify([...watchlist]));
+      document.getElementById("watch-count").textContent = `${watchlist.size} watched`;
+    }
+    function isWatched(name) { return watchlist.has(name.toLowerCase()); }
+    function toggleWatch(name) {
+      const key = name.toLowerCase();
+      if (watchlist.has(key)) watchlist.delete(key);
+      else watchlist.add(key);
+      saveWatchlist();
+      renderTable();
+    }
+    function setNote(name, text) {
+      notes.add(`${name.toLowerCase()}|${text}`);
+      saveNotes();
+    }
+    function getNote(name) {
+      for (const n of notes) {
+        if (n.startsWith(`${name.toLowerCase()}|`)) return n.substring(name.length + 1);
+      }
+      return "";
+    }
+    function deleteNote(name) {
+      notes = new Set([...notes].filter(n => !n.startsWith(`${name.toLowerCase()}|`)));
+      saveNotes();
+    }
+
+    // ---------- Countdown ----------
+    function parseEndDate(dateStr) {
+      const m = dateStr.match(/–\s*(\d{1,2})\s*(\w+)\s*(\d{4})/);
+      if (!m) return null;
+      return new Date(`${m[1]} ${m[2]} ${m[3]} 23:59:59`);
+    }
+    function countdownHtml(dateStr) {
+      const end = parseEndDate(dateStr);
+      if (!end) return `<span class="countdown">TBA</span>`;
+      const now = new Date();
+      const diff = end - now;
+      if (diff <= 0) return `<span class="countdown expired">Closed</span>`;
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+      return `<span class="countdown running">${days}d ${hours}h ${mins}m left</span>`;
+    }
+
+    // ---------- Data loading ----------
+    async function loadIpoData() {
+      const statusEl = document.getElementById("feed-status");
+      const tbody = document.getElementById("ipo-tbody");
+      const mobileCards = document.getElementById("mobile-cards");
+
+      // Show skeletons briefly while fetching
+      tbody.innerHTML = Array(6).fill(0).map(() => `
+        <tr>
+          <td><div class="skeleton-text long"></div><div class="skeleton-text short"></div></td>
+          <td><div class="skeleton-chip"></div></td>
+          <td><div class="skeleton-text short"></div></td>
+          <td><div class="skeleton-text short"></div></td>
+          <td><div class="skeleton-text short"></div></td>
+          <td><div class="skeleton-text short"></div></td>
+          <td></td>
+          <td></td>
+        </tr>
+      `).join("");
+      mobileCards.innerHTML = Array(6).fill(0).map(() => `
+        <div class="ipo-card">
+          <div class="skeleton-text long"></div>
+          <div class="skeleton-text short"></div>
+          <div class="skeleton-chip"></div>
+          <div class="skeleton-btn"></div>
+        </div>
+      `).join("");
+
+      try {
+        const res = await fetch("https://gmptoday.in/api/gmp.json");
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+
+        // Map the API's IPO structure to our internal format
+        const apiIpos = (data.ipos || []).map(item => ({
+          name: item.name || item.slug.replace(/-/g, " ") || "Unnamed IPO",
+          board: item.type || item.category || "Mainboard",
+          status: item.status || "Open",
+          price_band: item.price_band ? `₹${item.price_band}` : "TBA",
+          issue_price: Number(item.price_band) || 0,
+          gmp_median: item.gmp_median !== undefined ? Number(item.gmp_median) : null,
+          gmp_min: item.gmp_min !== undefined ? Number(item.gmp_min) : null,
+          gmp_max: item.gmp_max !== undefined ? Number(item.gmp_max) : null,
+          dates: item.bidding || `${item.open_date || ''} – ${item.close_date || ''}`.replace(/-/g, " ").trim() || "TBA"
+        }));
+
+        const existingNames = new Set(apiIpos.map(x => x.name.toLowerCase()));
+        allIpos = [
+          ...apiIpos,
+          ...fallbackData.filter(f => !existingNames.has(f.name.toLowerCase()))
+        ];
+        statusEl.textContent = `Live Feed Connected · ${data.n_ipos_tracked || apiIpos.length} IPOs tracked`;
+      } catch (err) {
+        allIpos = fallbackData;
+        statusEl.textContent = "Showing Dec 2026 Schedule Snapshot";
+      }
+      renderTable();
+    }
+
+    // ---------- Rendering ----------
+    function renderTable() {
+      const tbody = document.getElementById("ipo-tbody");
+      const mobileCards = document.getElementById("mobile-cards");
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+
+      const filtered = allIpos.filter(ipo => {
+        const matchesSearch = ipo.name.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (currentFilter === "all") return true;
+        if (currentFilter === "Open" || currentFilter === "Upcoming") {
+          return ipo.status.toLowerCase() === currentFilter.toLowerCase();
+        }
+        if (currentFilter === "watchlist") return isWatched(ipo.name);
+        if (currentFilter === "past") return !["Open", "Upcoming"].includes(ipo.status);
+        return ipo.board.toLowerCase().includes(currentFilter.toLowerCase());
+      });
+
+      // Desktop table
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><span class="emoji">🔍</span>No matching IPOs found.</div></td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(ipo => {
+          const watched = isWatched(ipo.name);
+          const statusClass = ipo.status.toLowerCase() === "open" ? "b-open" : (ipo.status.toLowerCase() === "upcoming" ? "b-upcoming" : "b-closed");
+          const hasGmp = ipo.gmp_median !== null && !Number.isNaN(ipo.gmp_median);
+          const gmpHtml = hasGmp
+            ? `<div class="${ipo.gmp_median >= 0 ? 'gmp-pos' : 'gmp-neg'}">₹${ipo.gmp_median}</div>` +
+              (ipo.gmp_min !== null && ipo.gmp_max !== null ? `<div class="range-text">Range: ₹${ipo.gmp_min}–₹${ipo.gmp_max}</div>` : "")
+            : `<span style="color:var(--muted);font-size:0.84rem;">Pending</span>`;
+
+          const gainPct = hasGmp && ipo.issue_price > 0 ? ((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1) : null;
+          const estHtml = gainPct !== null
+            ? `<span class="${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${Number(gainPct) >= 0 ? '+' : ''}${gainPct}%</span>`
+            : `<span style="color:var(--muted);font-size:0.84rem;">—</span>`;
+
+          const note = getNote(ipo.name);
+          const noteHtml = note ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:0.15rem;">Note: ${note}</div>` : "";
+
+          return `
+            <tr>
+              <td>
+                <div class="company-name">${escapeHtml(ipo.name)}</div>
+                <div class="company-sub">${escapeHtml(ipo.board)}</div>
+              </td>
+              <td><span class="badge ${statusClass}">${ipo.status}</span></td>
+              <td>${ipo.price_band}</td>
+              <td>${gmpHtml}</td>
+              <td>${estHtml}</td>
+              <td style="font-size:0.84rem;color:var(--muted);">${escapeHtml(ipo.dates)}</td>
+              <td>${countdownHtml(ipo.dates)}</td>
+              <td style="text-align:center;">
+                <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapeHtml(ipo.name).replace(/'/g, "\\'")}')" title="${watched ? 'Remove from watchlist' : 'Add to watchlist'}">
+                  ${watched ? '★' : '☆'}
+                </button>
+                ${noteHtml}
+                <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0})">Calculate</button>
+                <button class="apply-btn" style="background:var(--primary);border-color:var(--primary)" onclick="openDetails('${escapeHtml(ipo.name).replace(/'/g, "\\'")}')">Details</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Mobile cards
+      if (!filtered.length) {
+        mobileCards.innerHTML = `<div class="ipo-card" style="justify-content:center;align-items:center;text-align:center;"><div class="empty-state" style="padding:1rem;"><span class="emoji" style="font-size:2rem;">🔍</span>No matching IPOs found.</div></div>`;
+      } else {
+        mobileCards.innerHTML = filtered.map(ipo => {
+          const watched = isWatched(ipo.name);
+          const statusClass = ipo.status.toLowerCase() === "open" ? "b-open" : (ipo.status.toLowerCase() === "upcoming" ? "b-upcoming" : "b-closed");
+          const hasGmp = ipo.gmp_median !== null && !Number.isNaN(ipo.gmp_median);
+          const gmpText = hasGmp ? `₹${ipo.gmp_median}` : "Pending";
+          const gmpColor = hasGmp ? (ipo.gmp_median >= 0 ? 'gmp-pos' : 'gmp-neg') : 'muted';
+          const gainPct = hasGmp && ipo.issue_price > 0 ? ((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1) : null;
+          const estText = gainPct !== null ? `${Number(gainPct) >= 0 ? '+' : ''}${gainPct}%` : "—";
+          const note = getNote(ipo.name);
+          return `
+            <div class="ipo-card">
+              <div class="card-header">
+                <div class="card-info">
+                  <h3>${escapeHtml(ipo.name)}</h3>
+                  <p>${escapeHtml(ipo.board)}</p>
+                </div>
+                <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapeHtml(ipo.name).replace(/'/g, "\\'")}')" title="${watched ? 'Remove from watchlist' : 'Add to watchlist'}">
+                  ${watched ? '★' : '☆'}
+                </button>
+              </div>
+              <div class="card-meta">
+                <span><span class="badge ${statusClass}">${ipo.status}</span></span>
+                <span>${ipo.price_band}</span>
+                <span class="${gmpColor}" style="font-weight:700;">GMP ${gmpText}</span>
+                <span class="${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${estText}</span>
+              </div>
+              <div style="font-size:0.84rem;color:var(--muted);margin-bottom:0.25rem;">${escapeHtml(ipo.dates)}</div>
+              <div style="font-size:0.72rem;font-weight:600;color:var(--amber);">${countdownHtml(ipo.dates)}</div>
+              <div class="card-actions">
+                <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0})">Calculate</button>
+                <button class="apply-btn" style="background:var(--primary);border-color:var(--primary)" onclick="openDetails('${escapeHtml(ipo.name).replace(/'/g, "\\'")}')">Details</button>
+                <a href="#" class="broker-cta" style="width:100%;text-align:center;">Open Demat</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // ---------- Past IPOs section ----------
+      const pastIpos = fallbackData.filter(ipo => !["Open", "Upcoming"].includes(ipo.status));
+      const pastSection = document.getElementById("past-ipo-section");
+      if (pastSection) {
+        if (pastIpos.length === 0) {
+          pastSection.innerHTML = `<p class="empty-state" style="padding:1rem;font-size:0.9rem;">No past IPOs in current fallback data. Add IPOs with status "Listed" or "Closed" to see this section.</p>`;
+        } else {
+          pastSection.innerHTML = `
+            <h3 style="margin-top:0;">Past IPOs (Illustrative Day-One Gains)</h3>
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;font-weight:500;">Note: Day-one listing gains shown are illustrative only — based on assumed listing prices, not actual historical data. A static HTML file cannot fetch real past IPO data from NSE/BSE/SEBI due to CORS and ToS restrictions. Replace sample listing prices with actual SEBI RHP data for real results.</p>
+            <div class="table-wrap" style="margin-top:1rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Issue Price</th>
+                    <th>Assumed Listing Price</th>
+                    <th>Day-One Gain</th>
+                    <th>Held Value</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${pastIpos.map(ipo => {
+                    const assumedListing = ipo.issue_price * (1 + Math.random() * 0.5); // illustrative: 0-50% gain
+                    const gainPct = ((assumedListing - ipo.issue_price) / ipo.issue_price) * 100;
+                    const gainHtml = gainPct >= 0 ? `<span class="gmp-pos">+${gainPct.toFixed(1)}%</span>` : `<span class="gmp-neg">${gainPct.toFixed(1)}%</span>`;
+                    const heldValue = `${assumedListing.toLocaleString("en-IN")} per share`;
+                    return `
+                      <tr>
+                        <td>${escapeHtml(ipo.name)}</td>
+                        <td>₹${ipo.issue_price.toLocaleString("en-IN")}</td>
+                        <td>₹${assumedListing.toLocaleString("en-IN")}</td>
+                        <td>${gainHtml}</td>
+                        <td>${heldValue}</td>
+                        <td>${ipo.status}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-disclaimer" style="margin-top:0.5rem;font-size:0.7rem;color:var(--muted);">
+              <strong>Not real historical data.</strong> Illustrative gains only. To show actual day-one listing gains, integrate a live SEBI/NSE/BSE data API or upload a CSV of historical IPO results.
+            </div>
+          `;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function loadToCalc(price, gmp) {
+      if (price > 0) document.getElementById("c-price").value = price;
+      document.getElementById("c-gmp").value = gmp;
+      calcProfit();
+      const el = document.getElementById("c-price");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function calcProfit() {
+      const price = Number(document.getElementById("c-price").value) || 0;
+      const gmp = Number(document.getElementById("c-gmp").value) || 0;
+      const lot = Number(document.getElementById("c-lot").value) || 0;
+      const lots = Number(document.getElementById("c-lots").value) || 1;
+      const budget = Number(document.getElementById("c-budget").value) || 0;
+      const totalShares = lot * lots;
+      const inv = price * totalShares;
+      const profit = gmp * totalShares;
+      const pct = price > 0 ? (gmp / price) * 100 : 0;
+
+      document.getElementById("r-inv").textContent = `₹${inv.toLocaleString("en-IN")}`;
+      const profEl = document.getElementById("r-prof");
+      const pctEl = document.getElementById("r-pct");
+      profEl.textContent = `${profit >= 0 ? '+' : ''}₹${profit.toLocaleString("en-IN")}`;
+      pctEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
+      profEl.style.color = pctEl.style.color = profit >= 0 ? "var(--green)" : "var(--red)";
+
+      const maxLots = price > 0 && lot > 0 ? Math.floor(budget / (price * lot)) : 0;
+      document.getElementById("r-maxlots").textContent = maxLots;
+      document.getElementById("r-maxlots").style.color = maxLots >= lots ? "var(--green)" : "var(--red)";
+
+      const breakeven = 0;
+      document.getElementById("r-breakeven").textContent = `₹${breakeven.toFixed(0)}`;
+    }
+
+    // ---------- CSV Export ----------
+    function exportCsv(filter = "all") {
+      const tbody = document.getElementById("ipo-tbody");
+      if (!tbody || tbody.rows.length === 0) return;
+
+      let rows = [];
+      rows.push(["Company", "Board", "Status", "Price Band", "Median GMP", "Est. Listing Gain", "Dates", "Watch"]);
+
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      const visible = allIpos.filter(ipo => {
+        const matchesSearch = ipo.name.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (currentFilter === "all") return true;
+        if (currentFilter === "Open" || currentFilter === "Upcoming") {
+          return ipo.status.toLowerCase() === currentFilter.toLowerCase();
+        }
+        if (currentFilter === "watchlist") return isWatched(ipo.name);
+        return ipo.board.toLowerCase().includes(currentFilter.toLowerCase());
+      });
+
+      if (visible.length === 0) return;
+
+      visible.forEach(ipo => {
+        const watched = isWatched(ipo.name);
+        const status = ipo.status;
+        const gmpRaw = ipo.gmp_median !== null && !Number.isNaN(ipo.gmp_median) ? `₹${ipo.gmp_median}` : "Pending";
+        const gainRaw = ipo.gmp_median && ipo.issue_price > 0 ? `${((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1)}%` : "—";
+        rows.push([
+          ipo.name,
+          ipo.board,
+          status,
+          ipo.price_band,
+          gmpRaw,
+          gainRaw,
+          ipo.dates,
+          watched ? "★" : "☆"
+        ]);
+      });
+
+      const csvString = rows.map(r => r.map(s => `"${s}"`).join(",")).join("\n");
+      const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `ipos_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+    }
+
+    // ---------- Details modal ----------
+    function openDetails(name) {
+      const key = name.toLowerCase();
+      const info = companyDetails[key];
+      document.getElementById("modal-title").textContent = escapeHtml(name);
+      if (!info) {
+        document.getElementById("d-sector").textContent = "Not available";
+        document.getElementById("d-hint-badge").textContent = "—";
+        document.getElementById("d-hint-badge").className = "hint-badge";
+        document.getElementById("d-vision").textContent = "No detailed information available for this company.";
+        document.getElementById("d-growth").textContent = "—";
+        document.getElementById("d-hint").textContent = "";
+        document.getElementById("d-hint-text").textContent = "Add sample data for this company in the script or integrate a financial data API.";
+        document.getElementById("d-hint").className = "hint-badge hint-neutral";
+      } else {
+        document.getElementById("d-sector").textContent = info.sector;
+        const hintEl = document.getElementById("d-hint-badge");
+        hintEl.textContent = info.hint;
+        hintEl.className = `hint-badge hint-${info.hint.toLowerCase()}`;
+        document.getElementById("d-vision").textContent = info.vision;
+        document.getElementById("d-growth").textContent = info.growth;
+        document.getElementById("d-hint").textContent = info.hint;
+        document.getElementById("d-hint").className = `hint-badge hint-${info.hint.toLowerCase()}`;
+        document.getElementById("d-hint-text").textContent = info.hintText;
+      }
+      document.getElementById("modal-overlay").classList.add("open");
+      document.getElementById("modal").focus();
+    }
+
+    function closeDetails() {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+
+    document.getElementById("modal-overlay").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("modal-overlay")) closeDetails();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetails();
+    });
+
+    // ---------- Notes per IPO ----------
+    function saveNotes() {
+      localStorage.setItem(NOTE_KEY, JSON.stringify([...notes]));
+    }
+
+    // ---------- Tab listeners ----------
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentFilter = tab.dataset.filter;
+        renderTable();
+
+        // Show/hide broker section
+        if (tab.dataset.filter === "brokers") {
+          document.getElementById("brokers-section").style.display = "block";
+        } else {
+          document.getElementById("brokers-section").style.display = "none";
+        }
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", renderTable);
+  </script>
+</body>
+</html>
