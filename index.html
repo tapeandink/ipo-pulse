@@ -267,6 +267,64 @@
     .star-btn:hover { color: var(--amber); }
     .star-btn.active { color: var(--amber); }
 
+    /* ---- Mobile card view ---- */
+    .mobile-cards {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .ipo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .card-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .card-info p { font-size: 0.78rem; color: var(--muted); }
+
+    /* Improved mobile stats grid */
+    .mobile-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    .m-stat { display: flex; flex-direction: column; gap: 0.15rem; }
+    .m-stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .m-stat-val { font-size: 0.85rem; font-weight: 600; }
+
+    .card-dates {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.25rem;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+    .card-actions .apply-btn { width: 100%; justify-content: center; }
+
     /* ---- Grid lower section ---- */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
     .panel {
@@ -382,6 +440,9 @@
         </tbody>
       </table>
     </div>
+
+    <!-- Mobile Cards -->
+    <div class="mobile-cards" id="mobile-cards"></div>
 
     <div class="grid-2">
       <!-- Calculator -->
@@ -555,7 +616,7 @@
 
     function countdownHtml(openDate, closeDate, status) {
       const countdown = calculateSmartCountdown(openDate, closeDate, status);
-      return `<span class="countdown ${countdown.state}">${countdown.text}</span>`;
+      return `<div style="margin-bottom:0.4rem;">${countdown.text !== "Closed" ? `<span class="countdown ${countdown.state}">${countdown.text}</span>` : `<span class="badge b-closed">Closed</span>`}</div>`;
     }
 
     function formatDatesVertical(openStr, closeStr, listStr) {
@@ -655,7 +716,6 @@
             <th>Median GMP</th>
             <th>Est. Gain</th>
             <th>Key Dates</th>
-            <th>Status / Time Left</th>
             <th>Watch</th>
             <th>Action</th>
           </tr>
@@ -724,12 +784,14 @@
                   <div class="company-name">${escapeHtml(ipo.name)}</div>
                   <div class="company-sub">${escapeHtml(ipo.board)}</div>
                 </td>
-                <td><span class="badge ${statusClass}">${ipo.status}</span></td>
+                <td>
+                  <span class="badge ${statusClass}">${ipo.status}</span><br>
+                  ${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}
+                </td>
                 <td>${ipo.price_band}</td>
                 <td>${gmpHtml}</td>
                 <td>${estHtml}</td>
                 <td>${formatDatesVertical(ipo.open_date, ipo.close_date, ipo.listing_date)}</td>
-                <td>${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}</td>
                 <td style="text-align:center;">
                   <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
                 </td>
@@ -765,13 +827,14 @@
                   </div>
                   <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
                 </div>
-                <div class="card-meta">
-                  <span><span class="badge b-listed">Listed</span></span>
-                  <span>Issue: ₹${ipo.issue_price}</span>
-                  <span style="font-weight:700;">Listed: ₹${ipo.listing_price.toFixed(2)}</span>
-                  <span class="${gmpColor}">${estText}</span>
+
+                <div class="mobile-stats">
+                   <div class="m-stat"><span class="m-stat-label">Issue Price</span><span class="m-stat-val">₹${ipo.issue_price}</span></div>
+                   <div class="m-stat"><span class="m-stat-label">Listed Price</span><span class="m-stat-val">₹${ipo.listing_price.toFixed(2)}</span></div>
+                   <div class="m-stat"><span class="m-stat-label">Day 1 Gain</span><span class="m-stat-val ${gmpColor}">${estText}</span></div>
+                   <div class="m-stat"><span class="m-stat-label">Date</span><span class="m-stat-val" style="font-size:0.75rem;">${ipo.listing_date}</span></div>
                 </div>
-                <div style="font-size:0.84rem;color:var(--muted);">${ipo.listing_date}</div>
+
                 <div class="card-actions">
                   <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${gainRs}, '${escapeHtml(ipo.board)}', ${ipo.lot_size}, true)">Calculate</button>
                   <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="apply-btn" target="_blank" rel="noopener" style="background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;">Open Demat</a>
@@ -791,20 +854,25 @@
                 <div class="card-header">
                   <div class="card-info">
                     <h3>${escapeHtml(ipo.name)}</h3>
-                    <p>${escapeHtml(ipo.board)}</p>
+                    <p>${escapeHtml(ipo.board)} <span class="badge ${statusClass}" style="margin-left:0.3rem;">${ipo.status}</span></p>
                   </div>
                   <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
                 </div>
-                <div class="card-meta">
-                  <span><span class="badge ${statusClass}">${ipo.status}</span></span>
-                  <span>${ipo.price_band}</span>
-                  <span class="${gmpColor}" style="font-weight:700;">GMP ${gmpText}</span>
-                  <span class="${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${estText}</span>
+
+                ${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}
+
+                <div class="mobile-stats">
+                   <div class="m-stat"><span class="m-stat-label">Price Band</span><span class="m-stat-val">${ipo.price_band}</span></div>
+                   <div class="m-stat"><span class="m-stat-label">Median GMP</span><span class="m-stat-val ${gmpColor}">${gmpText}</span></div>
+                   <div class="m-stat"><span class="m-stat-label">Est. Gain</span><span class="m-stat-val ${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${estText}</span></div>
                 </div>
-                <div style="font-size:0.84rem;color:var(--muted);margin-bottom:0.25rem;">
-                  Open: ${escapeHtml(ipo.open_date || 'TBA')} | Close: ${escapeHtml(ipo.close_date || 'TBA')}
+
+                <div class="card-dates">
+                  <div><strong>Open:</strong> ${escapeHtml(ipo.open_date || 'TBA')}</div>
+                  <div><strong>Close:</strong> ${escapeHtml(ipo.close_date || 'TBA')}</div>
+                  <div style="color:var(--green)"><strong>List:</strong> ${escapeHtml(ipo.listing_date || 'TBA')}</div>
                 </div>
-                <div style="margin-bottom:0.25rem;">${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}</div>
+
                 <div class="card-actions">
                   <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0}, '${escapeHtml(ipo.board)}', null, false)">Calculate</button>
                   <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="apply-btn" target="_blank" rel="noopener" style="background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;">Open Demat</a>
@@ -919,7 +987,7 @@
         });
       } else {
         rows.push(["Company", "Board", "Status", "Price Band", "Median GMP", "Est. Listing Gain", "Open Date", "Close Date", "Listing Date", "Watchlist"]);
-        visible.forEach(ipo => {
+        visible. xforEach(ipo => {
           const watched = isWatched(ipo.name) ? "Yes" : "No";
           const gmpRaw = ipo.gmp_median !== null ? `₹${ipo.gmp_median}` : "Pending";
           const gainRaw = ipo.gmp_median && ipo.issue_price > 0 ? `${((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1)}%` : "—";
