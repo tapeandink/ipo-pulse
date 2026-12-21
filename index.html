@@ -36,20 +36,6 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* ---- Skeleton loading ---- */
-    .skeleton {
-      background: linear-gradient(90deg, var(--surface) 25%, var(--card) 50%, var(--surface) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: 8px;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .skeleton-text { height: 0.9rem; margin-bottom: 0.5rem; }
-    .skeleton-text.short { width: 60%; }
-    .skeleton-text.long { width: 100%; }
-    .skeleton-chip { height: 1.2rem; width: 6rem; }
-    .skeleton-btn { height: 2.2rem; width: 5rem; }
-
     /* ---- Header ---- */
     header {
       position: sticky;
@@ -100,8 +86,8 @@
       gap: 1rem;
       margin-bottom: 1.75rem;
     }
-    .hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
-    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 620px; }
+    .hero h1 { font-size: clamp(1.4rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
+    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
     .live-pill {
       display: inline-flex;
       align-items: center;
@@ -136,6 +122,7 @@
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
+      width: 100%;
     }
     .tabs-wrapper::-webkit-scrollbar { display: none; }
     .tabs { display: flex; flex-wrap: nowrap; gap: 0.5rem; }
@@ -154,6 +141,9 @@
     .tab:hover { border-color: var(--primary); color: var(--text); }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    .search-row {
+      display: flex; gap: 0.5rem; flex-grow: 1; justify-content: flex-end; width: 100%;
+    }
     .search-box {
       background: var(--surface);
       color: var(--text);
@@ -267,63 +257,43 @@
     .star-btn:hover { color: var(--amber); }
     .star-btn.active { color: var(--amber); }
 
-    /* ---- Mobile card view ---- */
-    .mobile-cards {
+    /* ---- Mobile Dense List View (Desktop style for Mobile) ---- */
+    .mobile-list {
       display: none;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .ipo-card {
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      overflow: hidden;
     }
-    .card-header {
+    .m-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .card-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.15rem; }
-    .card-info p { font-size: 0.78rem; color: var(--muted); }
-
-    /* Improved mobile stats grid */
-    .mobile-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      align-items: stretch;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
       gap: 0.5rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
     }
-    .m-stat { display: flex; flex-direction: column; gap: 0.15rem; }
-    .m-stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .m-stat-val { font-size: 0.85rem; font-weight: 600; }
+    .m-row:last-child { border-bottom: none; }
+    .m-left { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 0; }
+    .m-right { display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-end; flex-shrink: 0; text-align: right; justify-content: space-between;}
 
-    .card-dates {
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      margin-top: 0.25rem;
+    .m-title {
+      font-weight: 700; font-size: 0.95rem;
+      display: flex; align-items: center; gap: 0.4rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .m-board { font-size: 0.65rem; padding: 0.15rem 0.3rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font-weight:500;}
+    .m-text { font-size: 0.75rem; color: var(--muted); }
+    .m-text strong { color: var(--text); font-weight: 600; }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding-top: 0.75rem;
+    .m-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; display: inline-block; text-align: center;
     }
-    .card-actions .apply-btn { width: 100%; justify-content: center; }
+    .m-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     /* ---- Grid lower section ---- */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
@@ -375,18 +345,25 @@
     }
     .empty-state .emoji { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
 
-    /* Responsive */
+    /* Responsive Overrides */
     @media (max-width: 768px) {
       .table-wrap { display: none; }
-      .mobile-cards { display: grid; }
-      .controls { flex-direction: column; align-items: stretch; }
-      .search-box { min-width: auto; max-width: none; }
+      .mobile-list { display: flex; }
+
+      .controls { flex-direction: column; align-items: stretch; gap: 1rem; }
+
+      /* Make tabs wrap logically on mobile so they don't scroll off screen */
+      .tabs-wrapper { overflow: visible; }
+      .tabs { flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+      .tab { padding: 0.4rem 0.6rem; font-size: 0.75rem; flex-grow: 1; text-align: center; }
+
+      .search-row { flex-direction: column; }
+      .search-box { min-width: 100%; max-width: 100%; }
+      .apply-btn { justify-content: center; padding: 0.5rem; }
+
       .nav { flex-direction: column; align-items: stretch; gap: 0.75rem; }
       .nav-cta { text-align: center; }
       .calc-results { grid-template-columns: 1fr; gap: 0.5rem; }
-    }
-    @media (min-width: 769px) {
-      .mobile-cards { display: none; }
     }
   </style>
 </head>
@@ -417,13 +394,13 @@
           <button class="tab active" data-filter="all">All Live</button>
           <button class="tab" data-filter="Open">Open</button>
           <button class="tab" data-filter="Upcoming">Upcoming</button>
-          <button class="tab" data-filter="Mainboard">Mainboard</button>
+          <button class="tab" data-filter="Mainboard">Main</button>
           <button class="tab" data-filter="SME">SME</button>
-          <button class="tab" data-filter="Listed" style="color:var(--primary);border-color:var(--border);">Past (Listed) 🚀</button>
-          <button class="tab" data-filter="watchlist">Watchlist ★</button>
+          <button class="tab" data-filter="Listed" style="color:var(--primary);border-color:var(--border);">Listed 🚀</button>
+          <button class="tab" data-filter="watchlist">Watch ★</button>
         </div>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-grow:1; justify-content:flex-end;">
+      <div class="search-row">
         <input type="text" id="search-input" class="search-box" placeholder="Search company..." />
         <button class="apply-btn" onclick="exportCsv()">CSV</button>
       </div>
@@ -441,8 +418,10 @@
       </table>
     </div>
 
-    <!-- Mobile Cards -->
-    <div class="mobile-cards" id="mobile-cards"></div>
+    <!-- Dense Mobile List (Desktop-like format) -->
+    <div class="mobile-list" id="mobile-list">
+       <!-- Injected dynamically -->
+    </div>
 
     <div class="grid-2">
       <!-- Calculator -->
@@ -506,7 +485,7 @@
         <div style="background:var(--bg); border:1px dashed var(--border); padding:1rem; border-radius:10px;">
           <strong style="color:var(--primary); font-size:0.9rem;">Ready to Invest?</strong>
           <p style="font-size:0.8rem; color:var(--muted); margin-top:0.4rem; margin-bottom: 0.75rem;">Open a Demat account with Angel One for 1-click IPO apply and zero AMC for the 1st year.</p>
-          <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" target="_blank" rel="noopener" class="apply-btn" style="background:var(--primary); color:#fff; border:none; justify-content:center;">Open Angel One Demat</a>
+          <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" target="_blank" rel="noopener" class="apply-btn" style="background:var(--primary); color:#fff; border:none; justify-content:center; width:100%;">Open Angel One Demat</a>
         </div>
       </div>
     </div>
@@ -688,12 +667,12 @@
     function renderTable() {
       const tableHead = document.getElementById("table-head");
       const tbody = document.getElementById("ipo-tbody");
-      const mobileCards = document.getElementById("mobile-cards");
+      const mobileList = document.getElementById("mobile-list");
       const query = document.getElementById("search-input").value.toLowerCase().trim();
 
       const isListedTab = currentFilter === "Listed";
 
-      // Set Table Headers dynamically
+      // Set Desktop Table Headers dynamically
       if (isListedTab) {
         tableHead.innerHTML = `
           <tr>
@@ -716,6 +695,7 @@
             <th>Median GMP</th>
             <th>Est. Gain</th>
             <th>Key Dates</th>
+            <th>Status / Time Left</th>
             <th>Watch</th>
             <th>Action</th>
           </tr>
@@ -737,7 +717,9 @@
       // Desktop table body
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><span class="emoji">🔍</span>No matching IPOs found.</div></td></tr>`;
+        mobileList.innerHTML = `<div class="empty-state"><span class="emoji" style="font-size:2rem;">🔍</span>No matching IPOs.</div>`;
       } else {
+        // Desktop mapping
         tbody.innerHTML = filtered.map(ipo => {
           const watched = isWatched(ipo.name);
           const escapedName = escapeHtml(ipo.name).replace(/'/g, "\\'");
@@ -784,14 +766,12 @@
                   <div class="company-name">${escapeHtml(ipo.name)}</div>
                   <div class="company-sub">${escapeHtml(ipo.board)}</div>
                 </td>
-                <td>
-                  <span class="badge ${statusClass}">${ipo.status}</span><br>
-                  ${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}
-                </td>
+                <td><span class="badge ${statusClass}">${ipo.status}</span></td>
                 <td>${ipo.price_band}</td>
                 <td>${gmpHtml}</td>
                 <td>${estHtml}</td>
                 <td>${formatDatesVertical(ipo.open_date, ipo.close_date, ipo.listing_date)}</td>
+                <td>${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}</td>
                 <td style="text-align:center;">
                   <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
                 </td>
@@ -802,13 +782,9 @@
             `;
           }
         }).join("");
-      }
 
-      // Mobile cards
-      if (!filtered.length) {
-        mobileCards.innerHTML = `<div class="ipo-card" style="text-align:center;"><div class="empty-state"><span class="emoji" style="font-size:2rem;">🔍</span>No matching IPOs.</div></div>`;
-      } else {
-        mobileCards.innerHTML = filtered.map(ipo => {
+        // Mobile Dense List Mapping
+        mobileList.innerHTML = filtered.map(ipo => {
           const watched = isWatched(ipo.name);
           const escapedName = escapeHtml(ipo.name).replace(/'/g, "\\'");
 
@@ -819,63 +795,54 @@
             const estText = gainPct > 0 ? `+${gainPct.toFixed(1)}%` : (gainPct < 0 ? `${gainPct.toFixed(1)}%` : "Flat");
 
             return `
-              <div class="ipo-card">
-                <div class="card-header">
-                  <div class="card-info">
-                    <h3>${escapeHtml(ipo.name)}</h3>
-                    <p>${escapeHtml(ipo.board)}</p>
+              <div class="m-row">
+                <div class="m-left">
+                  <div class="m-title">
+                    <button class="star-btn ${watched ? 'active' : ''}" style="padding:0; font-size:1rem;" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
+                    ${escapeHtml(ipo.name)}
                   </div>
-                  <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
+                  <div class="m-board" style="width:max-content;">${escapeHtml(ipo.board)}</div>
+                  <div class="m-text">Issue: <strong>₹${ipo.issue_price}</strong></div>
+                  <div class="m-text">List: <strong>₹${ipo.listing_price.toFixed(2)}</strong></div>
+                  <div class="m-text" style="color:var(--text);">${ipo.listing_date}</div>
                 </div>
-
-                <div class="mobile-stats">
-                   <div class="m-stat"><span class="m-stat-label">Issue Price</span><span class="m-stat-val">₹${ipo.issue_price}</span></div>
-                   <div class="m-stat"><span class="m-stat-label">Listed Price</span><span class="m-stat-val">₹${ipo.listing_price.toFixed(2)}</span></div>
-                   <div class="m-stat"><span class="m-stat-label">Day 1 Gain</span><span class="m-stat-val ${gmpColor}">${estText}</span></div>
-                   <div class="m-stat"><span class="m-stat-label">Date</span><span class="m-stat-val" style="font-size:0.75rem;">${ipo.listing_date}</span></div>
-                </div>
-
-                <div class="card-actions">
-                  <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${gainRs}, '${escapeHtml(ipo.board)}', ${ipo.lot_size}, true)">Calculate</button>
-                  <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="apply-btn" target="_blank" rel="noopener" style="background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;">Open Demat</a>
+                <div class="m-right">
+                  <span class="badge b-listed">Listed</span>
+                  <div class="m-text" style="font-weight:700;">Gain: <span class="${gmpColor}">${estText}</span></div>
+                  <div style="flex-grow:1;"></div>
+                  <button class="m-btn" onclick="loadToCalc(${ipo.issue_price}, ${gainRs}, '${escapeHtml(ipo.board)}', ${ipo.lot_size}, true)">Calc</button>
                 </div>
               </div>
             `;
           } else {
             const statusClass = ipo.status.toLowerCase() === "open" ? "b-open" : (ipo.status.toLowerCase() === "upcoming" ? "b-upcoming" : "b-closed");
             const hasGmp = ipo.gmp_median !== null && !Number.isNaN(ipo.gmp_median);
-            const gmpText = hasGmp ? `₹${ipo.gmp_median}` : "Pending";
+            const gmpText = hasGmp ? `₹${ipo.gmp_median}` : "TBA";
             const gmpColor = hasGmp ? (ipo.gmp_median >= 0 ? 'gmp-pos' : 'gmp-neg') : 'muted';
             const gainPct = hasGmp && ipo.issue_price > 0 ? ((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1) : null;
             const estText = gainPct !== null ? `${Number(gainPct) >= 0 ? '+' : ''}${gainPct}%` : "—";
 
+            // Simplified mobile dates logic:
+            const cd = calculateSmartCountdown(ipo.open_date, ipo.close_date, ipo.status);
+
             return `
-              <div class="ipo-card">
-                <div class="card-header">
-                  <div class="card-info">
-                    <h3>${escapeHtml(ipo.name)}</h3>
-                    <p>${escapeHtml(ipo.board)} <span class="badge ${statusClass}" style="margin-left:0.3rem;">${ipo.status}</span></p>
+              <div class="m-row">
+                <div class="m-left">
+                  <div class="m-title">
+                    <button class="star-btn ${watched ? 'active' : ''}" style="padding:0; font-size:1rem;" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
+                    ${escapeHtml(ipo.name)}
                   </div>
-                  <button class="star-btn ${watched ? 'active' : ''}" onclick="toggleWatch('${escapedName}')">${watched ? '★' : '☆'}</button>
+                  <div class="m-board" style="width:max-content;">${escapeHtml(ipo.board)}</div>
+                  <div class="m-text">Band: <strong>${ipo.price_band}</strong></div>
+                  <div class="m-text">O: ${ipo.open_date||'TBA'} | C: ${ipo.close_date||'TBA'}</div>
+                  <div class="m-text">L: <span style="color:var(--green)">${ipo.listing_date||'TBA'}</span></div>
                 </div>
-
-                ${countdownHtml(ipo.open_date, ipo.close_date, ipo.status)}
-
-                <div class="mobile-stats">
-                   <div class="m-stat"><span class="m-stat-label">Price Band</span><span class="m-stat-val">${ipo.price_band}</span></div>
-                   <div class="m-stat"><span class="m-stat-label">Median GMP</span><span class="m-stat-val ${gmpColor}">${gmpText}</span></div>
-                   <div class="m-stat"><span class="m-stat-label">Est. Gain</span><span class="m-stat-val ${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${estText}</span></div>
-                </div>
-
-                <div class="card-dates">
-                  <div><strong>Open:</strong> ${escapeHtml(ipo.open_date || 'TBA')}</div>
-                  <div><strong>Close:</strong> ${escapeHtml(ipo.close_date || 'TBA')}</div>
-                  <div style="color:var(--green)"><strong>List:</strong> ${escapeHtml(ipo.listing_date || 'TBA')}</div>
-                </div>
-
-                <div class="card-actions">
-                  <button class="apply-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0}, '${escapeHtml(ipo.board)}', null, false)">Calculate</button>
-                  <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="apply-btn" target="_blank" rel="noopener" style="background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;">Open Demat</a>
+                <div class="m-right">
+                  <span class="badge ${statusClass}">${ipo.status}</span>
+                  ${cd.text !== "Closed" ? `<div class="countdown ${cd.state}" style="font-size:0.65rem;">${cd.text}</div>` : ''}
+                  <div class="m-text" style="font-weight:700; margin-top:0.2rem;">GMP: <span class="${gmpColor}">${gmpText}</span></div>
+                  <div class="m-text">Gain: <span class="${Number(gainPct) >= 0 ? 'gmp-pos' : 'gmp-neg'}">${estText}</span></div>
+                  <button class="m-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0}, '${escapeHtml(ipo.board)}', null, false)">Calc</button>
                 </div>
               </div>
             `;
@@ -987,7 +954,7 @@
         });
       } else {
         rows.push(["Company", "Board", "Status", "Price Band", "Median GMP", "Est. Listing Gain", "Open Date", "Close Date", "Listing Date", "Watchlist"]);
-        visible. xforEach(ipo => {
+        visible.forEach(ipo => {
           const watched = isWatched(ipo.name) ? "Yes" : "No";
           const gmpRaw = ipo.gmp_median !== null ? `₹${ipo.gmp_median}` : "Pending";
           const gainRaw = ipo.gmp_median && ipo.issue_price > 0 ? `${((ipo.gmp_median / ipo.issue_price) * 100).toFixed(1)}%` : "—";
