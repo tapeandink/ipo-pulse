@@ -38,6 +38,31 @@
       --sparkline-bg: rgba(15, 23, 42, 0.5);
     }
 
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f8fafc 60%);
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-light: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.3);
+      --secondary: #7c3aed;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.12);
+      --purple-bg: rgba(76, 29, 149, 0.2);
+      --sparkline-green: rgba(5, 150, 105, 0.9);
+      --sparkline-red: rgba(220, 38, 38, 0.9);
+      --sparkline-bg: rgba(226, 232, 240, 0.6);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
@@ -134,7 +159,7 @@
     .tabs-wrapper { overflow-x: auto; scrollbar-width: none; width: 100%; }
     .tabs-wrapper::-webkit-scrollbar { display: none; }
     .tabs { display: flex; flex-wrap: nowrap; gap: 0.5rem; }
-    .tab { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .tab { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; white-space: nowrap; }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .search-row { display: flex; gap: 0.5rem; flex-grow: 1; justify-content: flex-end; }
@@ -434,6 +459,212 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       .brand-logo path { animation: none !important; }
     }
+
+    /* ---- Skeleton Loading ---- */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface-hover) 25%, var(--border) 50%, var(--surface-hover) 75%);
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.5s ease-in-out infinite;
+      border-radius: 4px;
+    }
+    @keyframes skeleton-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-row { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap: 1rem; padding: 0.9rem 1rem; }
+    .skeleton-cell { height: 16px; }
+    .skeleton-cell.company { height: 28px; }
+    .skeleton-cell.dates { height: 20px; }
+    .skeleton-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; }
+    .skeleton-card .skeleton-title { height: 20px; width: 60%; }
+    .skeleton-card .skeleton-sub { height: 14px; width: 40%; }
+    .skeleton-card .skeleton-value { height: 28px; width: 80px; }
+    .skeleton-news { display: flex; gap: 1rem; padding: 0.75rem; }
+    .skeleton-news .skeleton-img { width: 140px; height: 100px; border-radius: 8px; flex-shrink: 0; }
+    .skeleton-news .skeleton-content { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+    .skeleton-news .skeleton-headline { height: 20px; width: 80%; }
+    .skeleton-news .skeleton-source { height: 14px; width: 40%; }
+    .skeleton-news .skeleton-excerpt { height: 14px; width: 100%; }
+    .skeleton-watchlist { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 1rem; padding: 1rem; align-items: center; }
+    .skeleton-heatmap { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+    .skeleton-heatmap .skeleton-sector { height: 20px; width: 50%; }
+    .skeleton-heatmap .skeleton-bar { height: 8px; width: 100%; border-radius: 4px; }
+    .skeleton-metric { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+    .skeleton-metric .skeleton-label { height: 14px; width: 30%; }
+    .skeleton-metric .skeleton-value { height: 28px; width: 40%; }
+    .skeleton-calc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1rem; }
+    .skeleton-calc .skeleton-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .skeleton-calc .skeleton-label { height: 12px; width: 50%; }
+    .skeleton-calc .skeleton-input { height: 40px; }
+    .skeleton-results { display: flex; gap: 1rem; padding: 1rem; }
+    .skeleton-results .skeleton-item { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
+    .skeleton-results .skeleton-label { height: 12px; width: 40%; }
+    .skeleton-results .skeleton-value { height: 24px; width: 60%; }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 90%;
+      max-width: 900px;
+      max-height: 85vh;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Command Palette */
+    .command-palette-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 1001;
+      padding-top: 10vh;
+      animation: fadeIn 0.15s ease;
+    }
+    .command-palette {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 90%;
+      max-width: 640px;
+      max-height: 70vh;
+      overflow: hidden;
+      animation: slideUp 0.2s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .command-palette-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .command-palette-icon {
+      width: 20px; height: 20px; color: var(--primary);
+      flex-shrink: 0;
+    }
+    .command-palette-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .command-palette-input::placeholder { color: var(--text-muted); }
+    .command-palette-shortcut {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .command-palette-list {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+    .command-palette-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .command-palette-item:hover,
+    .command-palette-item.selected {
+      background: var(--surface-hover);
+    }
+    .command-palette-item-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .command-palette-item-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .command-palette-item-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .command-palette-item-keys {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .command-palette-key {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .command-palette-section {
+      padding: 0.75rem 1rem 0.25rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .command-palette-empty {
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .select-box {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .select-box:focus { outline: none; border-color: var(--primary); }
+
+    /* Comparison table */
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .compare-table th, .compare-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare-table th { background: var(--bg); font-weight: 600; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .compare-table td:first-child { font-weight: 500; color: var(--text); }
+    .compare-table td:not(:first-child) { text-align: center; }
+    .compare-table tr:hover td { background: var(--surface-hover); }
+    .compare-metric { display: flex; flex-direction: column; gap: 0.25rem; }
+    .compare-metric .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+    .compare-metric .value { font-weight: 600; font-size: 0.95rem; }
+    .compare-metric .value.val-pos { color: var(--green); }
+    .compare-metric .value.val-neg { color: var(--red); }
+    .compare-metric .sparkline { height: 40px; width: 100%; }
   </style>
 </head>
 <body>
@@ -469,15 +700,31 @@
       </a>
 
       <div class="section-switcher">
-        <button class="sec-btn active" onclick="switchView('ipo', this)">IPO Dashboard</button>
-        <button class="sec-btn" onclick="switchView('subs', this)">Bidding Details</button>
-        <button class="sec-btn" onclick="switchView('market', this)">Market Data</button>
-        <button class="sec-btn" onclick="switchView('news', this)">Live News</button>
-        <button class="sec-btn" onclick="switchView('heatmap', this)">Sector Heatmap</button>
-        <button class="sec-btn" onclick="switchView('watchlist', this)">Watchlist</button>
+        <button class="sec-btn active" data-view="ipo" onclick="switchView('ipo', this)">IPO Dashboard</button>
+        <button class="sec-btn" data-view="subs" onclick="switchView('subs', this)">Bidding Details</button>
+        <button class="sec-btn" data-view="market" onclick="switchView('market', this)">Market Data</button>
+        <button class="sec-btn" data-view="news" onclick="switchView('news', this)">Live News</button>
+        <button class="sec-btn" data-view="heatmap" onclick="switchView('heatmap', this)">Sector Heatmap</button>
+        <button class="sec-btn" data-view="watchlist" onclick="switchView('watchlist', this)">Watchlist</button>
       </div>
 
       <div class="header-actions">
+        <button class="action-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
         <a href="https://angel-one.onelink.me/Wjgr/aswwx8ce" class="demat-btn" target="_blank" rel="noopener">Open Demat</a>
       </div>
     </div>
@@ -499,6 +746,24 @@
           <span style="font-size:0.85rem;">Filtering by sector: <strong id="sector-banner-name"></strong></span>
           <button class="action-btn" onclick="clearSectorFilter()" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Clear filter</button>
         </div>
+
+        <!-- Auto-refresh indicator -->
+        <div id="refresh-indicator" style="display:flex; align-items:center; gap:0.75rem; padding:0.5rem 1rem; background:var(--surface); border:1px solid var(--border); border-radius:8px; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.75rem;">
+          <span id="refresh-status">Last updated: <strong id="last-updated">Just now</strong></span>
+          <div style="flex:1; max-width:200px;">
+            <div style="height:4px; background:var(--border); border-radius:2px; overflow:hidden;">
+              <div id="refresh-progress" style="width:100%; height:100%; background:var(--primary); border-radius:2px; transition:width 1s linear; transform-origin:left;"></div>
+            </div>
+          </div>
+          <button class="action-btn" id="manual-refresh-btn" onclick="manualRefresh()" style="padding:0.35rem 0.75rem; font-size:0.75rem; display:flex; align-items:center; gap:0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="refresh-spin-icon">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+
         <div class="tabs-wrapper">
           <div class="tabs">
             <button class="tab active" data-filter="all">All Live</button>
@@ -512,6 +777,7 @@
         <div class="search-row">
           <input type="text" id="search-input" class="search-box" placeholder="Search company..." />
           <button class="action-btn" onclick="exportCsv()">Export CSV</button>
+          <button class="action-btn" onclick="openCompareModal()" id="compare-btn" style="background:var(--secondary); color:#fff; border:none;">Compare IPOs</button>
         </div>
       </div>
 
@@ -520,7 +786,61 @@
         <table>
           <thead id="table-head"></thead>
           <tbody id="ipo-tbody">
-            <tr><td colspan="9" style="text-align:center;color:var(--text-muted);"><div class="skeleton-chip" style="margin:0 auto;"></div></td></tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -616,7 +936,47 @@
             </tr>
           </thead>
           <tbody id="subs-tbody">
-            <!-- Injected via JS -->
+            <!-- Skeleton rows -->
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
+            <tr class="skeleton-row">
+              <td class="skeleton-cell company"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+              <td class="skeleton-cell"></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -627,71 +987,103 @@
       <h1 class="section-title">Institutional Activity & Block Deals</h1>
       <p class="section-subtitle">Daily cash market flows (FII/DII) and large volume trades on NSE/BSE.</p>
 
-      <div class="market-dashboard">
+      <div id="market-loading" class="loading-spinner">
+        Generating market data...
+      </div>
+
+      <div class="market-dashboard" id="market-dashboard" style="display:none;">
         <!-- FII / DII Flow Cards -->
         <div class="grid-2">
           <div class="card-panel">
-            <h3 style="font-size:1rem; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between;">
-              FII Cash Market (Provisional) <span style="font-size:0.75rem;" id="market-date-1">Today</span>
-            </h3>
-            <div class="flow-bar-container">
-              <div class="flow-header">
-                <span class="flow-title">Net Flow</span>
-                <span class="flow-val" id="fii-net">₹0.00 Cr</span>
+            <div style="font-weight:600;margin-bottom:1rem;">FII/DII Net Flows</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <span style="font-weight:600;">FII Net Flow</span>
+              <span id="market-date-1" style="font-size:0.8rem;color:var(--text-muted);"></span>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;">
+              <div style="flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;">
+                <div id="fii-buy-bar" style="height:100%;background:var(--green);border-radius:4px;transition:width 0.5s;"></div>
               </div>
-              <div class="bar-track">
-                <div class="bar-fill buy" id="fii-buy-bar" style="width: 50%;"></div>
-                <div class="bar-fill sell" id="fii-sell-bar" style="width: 50%;"></div>
+              <span id="fii-buy-txt" style="font-size:0.8rem;color:var(--green);min-width:80px;"></span>
+              <span id="fii-net" style="font-weight:700;font-size:1.1rem;min-width:100px;"></span>
+              <span id="fii-sell-txt" style="font-size:0.8rem;color:var(--red);min-width:80px;"></span>
+              <div style="flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;">
+                <div id="fii-sell-bar" style="height:100%;background:var(--red);border-radius:4px;transition:width 0.5s;"></div>
               </div>
-              <div class="flow-footer">
-                <span id="fii-buy-txt">Buy: 0</span>
-                <span id="fii-sell-txt">Sell: 0</span>
+            </div>
+            <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:600;">DII Net Flow</span>
+              <span id="market-date-2" style="font-size:0.8rem;color:var(--text-muted);"></span>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;">
+              <div style="flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;">
+                <div id="dii-buy-bar" style="height:100%;background:var(--green);border-radius:4px;transition:width 0.5s;"></div>
+              </div>
+              <span id="dii-buy-txt" style="font-size:0.8rem;color:var(--green);min-width:80px;"></span>
+              <span id="dii-net" style="font-weight:700;font-size:1.1rem;min-width:100px;"></span>
+              <span id="dii-sell-txt" style="font-size:0.8rem;color:var(--red);min-width:80px;"></span>
+              <div style="flex:1;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;">
+                <div id="dii-sell-bar" style="height:100%;background:var(--red);border-radius:4px;transition:width 0.5s;"></div>
               </div>
             </div>
           </div>
 
           <div class="card-panel">
-            <h3 style="font-size:1rem; color:var(--text-muted); margin-bottom:1rem; display:flex; justify-content:space-between;">
-              DII Cash Market (Provisional) <span style="font-size:0.75rem;" id="market-date-2">Today</span>
-            </h3>
-            <div class="flow-bar-container">
-              <div class="flow-header">
-                <span class="flow-title">Net Flow</span>
-                <span class="flow-val" id="dii-net">₹0.00 Cr</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill buy" id="dii-buy-bar" style="width: 50%;"></div>
-                <div class="bar-fill sell" id="dii-sell-bar" style="width: 50%;"></div>
-              </div>
-              <div class="flow-footer">
-                <span id="dii-buy-txt">Buy: 0</span>
-                <span id="dii-sell-txt">Sell: 0</span>
-              </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="font-size:1.1rem;">Latest Bulk & Block Deals</h3>
+              <span class="badge blue">NSE & BSE</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Block Deals Table -->
-        <div class="card-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3 style="font-size:1.1rem;">Latest Bulk & Block Deals</h3>
-            <span class="badge blue">NSE & BSE</span>
-          </div>
-          <div style="overflow-x:auto;">
-            <table style="width:100%; border-collapse:collapse; font-size:0.85rem;" id="deals-table">
-              <thead>
-                <tr>
-                  <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Symbol</th>
-                  <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Client / Fund Name</th>
-                  <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Type</th>
-                  <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Quantity</th>
-                  <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Price</th>
-                </tr>
-              </thead>
-              <tbody id="deals-tbody">
-                <!-- Injected via JS -->
-              </tbody>
-            </table>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem;" id="deals-table">
+                <thead>
+                  <tr>
+                    <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Symbol</th>
+                    <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Client / Fund Name</th>
+                    <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Type</th>
+                    <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Quantity</th>
+                    <th style="padding:0.5rem 0; border-bottom:1px solid var(--border); background:transparent;">Price</th>
+                  </tr>
+                </thead>
+                <tbody id="deals-tbody">
+                  <!-- Skeleton rows -->
+                  <tr class="skeleton-row">
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                  </tr>
+                  <tr class="skeleton-row">
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                    <td class="skeleton-cell"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -707,6 +1099,15 @@
       </div>
 
       <div class="news-grid" id="news-grid" style="display:none;">
+        <!-- Skeleton news cards -->
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
+        <div class="skeleton-news"></div>
         <!-- Injected via JS -->
       </div>
     </div>
@@ -716,22 +1117,44 @@
       <h1 class="section-title">Sector Heatmap</h1>
       <p class="section-subtitle">Visual overview of IPO activity by sector — spot hot sectors instantly.</p>
 
-      <div class="card-panel" style="margin-bottom: 1.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-          <h3 style="font-size: 1rem; color: var(--text-muted);">Live IPOs by Sector</h3>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="action-btn" id="heatmap-all" onclick="setHeatmapFilter('all')">All</button>
-            <button class="action-btn" id="heatmap-main" onclick="setHeatmapFilter('mainboard')">Mainboard</button>
-            <button class="action-btn" id="heatmap-sme" onclick="setHeatmapFilter('sme')">SME</button>
-            <button class="action-btn" id="heatmap-open" onclick="setHeatmapFilter('open')">Open Only</button>
-          </div>
-        </div>
-        <div id="heatmap-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;"></div>
+      <div id="heatmap-loading" class="loading-spinner">
+        Generating sector heatmap...
       </div>
 
-      <div class="card-panel">
-        <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Sector Summary</h3>
-        <div id="sector-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;"></div>
+      <div id="heatmap-content" style="display:none;">
+        <div class="card-panel" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+            <h3 style="font-size: 1rem; color: var(--text-muted);">Live IPOs by Sector</h3>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="action-btn" id="heatmap-all" onclick="setHeatmapFilter('all')">All</button>
+              <button class="action-btn" id="heatmap-main" onclick="setHeatmapFilter('mainboard')">Mainboard</button>
+              <button class="action-btn" id="heatmap-sme" onclick="setHeatmapFilter('sme')">SME</button>
+              <button class="action-btn" id="heatmap-open" onclick="setHeatmapFilter('open')">Open Only</button>
+            </div>
+          </div>
+          <div id="heatmap-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+            <!-- Skeleton heatmap cards -->
+            <div class="skeleton-heatmap"></div>
+            <div class="skeleton-heatmap"></div>
+            <div class="skeleton-heatmap"></div>
+            <div class="skeleton-heatmap"></div>
+            <div class="skeleton-heatmap"></div>
+            <div class="skeleton-heatmap"></div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Sector Summary</h3>
+          <div id="sector-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <!-- Skeleton metric cards -->
+            <div class="skeleton-metric"></div>
+            <div class="skeleton-metric"></div>
+            <div class="skeleton-metric"></div>
+            <div class="skeleton-metric"></div>
+            <div class="skeleton-metric"></div>
+            <div class="skeleton-metric"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -740,19 +1163,31 @@
       <h1 class="section-title">My Watchlist</h1>
       <p class="section-subtitle">Track your favorite IPOs with custom alerts.</p>
 
-      <div class="card-panel" style="margin-bottom: 1.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-          <h3 style="font-size: 1rem; color: var(--text-muted);">Tracked IPOs</h3>
-          <button class="action-btn" onclick="exportWatchlist()">Export JSON</button>
-        </div>
-        <div id="watchlist-container">
-          <div id="watchlist-empty" style="text-align: center; padding: 3rem; color: var(--text-muted); display: none;">
-            <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
-            <p>No IPOs in watchlist yet. Click the ⭐ icon on any IPO to add it.</p>
-          </div>
-          <div id="watchlist-items" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
-        </div>
+      <div id="watchlist-loading" class="loading-spinner">
+        Loading watchlist...
       </div>
+
+      <div id="watchlist-content" style="display:none;">
+        <div class="card-panel" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+            <h3 style="font-size: 1rem; color: var(--text-muted);">Tracked IPOs</h3>
+            <button class="action-btn" onclick="exportWatchlist()">Export JSON</button>
+          </div>
+          <div id="watchlist-container">
+            <div id="watchlist-empty" style="text-align: center; padding: 3rem; color: var(--text-muted); display: none;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+              <p>No IPOs in watchlist yet. Click the ⭐ icon on any IPO to add it.</p>
+            </div>
+            <div id="watchlist-items" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Skeleton watchlist items -->
+              <div class="skeleton-watchlist"></div>
+              <div class="skeleton-watchlist"></div>
+              <div class="skeleton-watchlist"></div>
+              <div class="skeleton-watchlist"></div>
+              <div class="skeleton-watchlist"></div>
+            </div>
+          </div>
+        </div>
 
       <div class="card-panel">
         <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Alert Settings</h3>
@@ -775,7 +1210,55 @@
       </div>
     </div>
 
-    
+    <!-- ==================== COMMAND PALETTE ==================== -->
+    <div id="command-palette" class="command-palette-overlay" style="display:none;">
+      <div class="command-palette">
+        <div class="command-palette-header">
+          <svg class="command-palette-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="command-palette-input" class="command-palette-input" placeholder="Type a command or search..." autocomplete="off" spellcheck="false" />
+          <kbd class="command-palette-shortcut">⌘K</kbd>
+        </div>
+        <div id="command-palette-list" class="command-palette-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== IPO COMPARISON MODAL ==================== -->
+    <div id="compare-modal" class="modal-overlay" style="display:none;">
+      <div class="modal" style="max-width: 900px; max-height: 85vh; overflow-y: auto;">
+        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; border-bottom:1px solid var(--border);">
+          <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem;">Compare IPOs</h2>
+          <button class="action-btn" onclick="closeCompareModal()" style="padding:0.4rem; background:transparent; border:none; color:var(--text-muted);">&times;</button>
+        </div>
+        <div class="modal-body" style="padding:1.5rem;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+            <div class="field">
+              <label>IPO 1</label>
+              <select id="compare-ipo-1" class="select-box" onchange="renderComparison()">
+                <option value="">Select IPO...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>IPO 2</label>
+              <select id="compare-ipo-2" class="select-box" onchange="renderComparison()">
+                <option value="">Select IPO...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>IPO 3 (Optional)</label>
+              <select id="compare-ipo-3" class="select-box" onchange="renderComparison()">
+                <option value="">Select IPO...</option>
+              </select>
+            </div>
+          </div>
+          <div id="comparison-results" style="min-height:200px;">
+            <p style="text-align:center; color:var(--text-muted);">Select at least 2 IPOs to compare</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -816,7 +1299,7 @@
       { name: "Krishna Buildspace Limited", board: "Mainboard", status: "Upcoming", price_band: "₹129 – ₹136", issue_price: 136, gmp_median: 15, open_date: "22 Dec 2026", close_date: "24 Dec 2026", listing_date: "29 Dec 2026", sector: "Real Estate" },
       { name: "Sagar Defence Engineering Limited", board: "Mainboard", status: "Upcoming", price_band: "₹93 – ₹98", issue_price: 98, gmp_median: 20, open_date: "22 Dec 2026", close_date: "24 Dec 2026", listing_date: "29 Dec 2026", sector: "Defence" },
       { name: "Supreet Chemicals Limited", board: "Mainboard", status: "Upcoming", price_band: "₹134 – ₹142", issue_price: 142, gmp_median: 11.0, open_date: "22 Dec 2026", close_date: "24 Dec 2026", listing_date: "29 Dec 2026", sector: "Chemicals" },
-      { name: "Vishal Mega Mart", board: "Mainboard", status: "Upcoming", price_band: "₹74 – ₹78", issue_price: 78, gmp_median: 18, open_date: "11 Dec 2026", close_date: "13 Dec 2026", listing_date: "18 Dec 2026", sector: "Retail" },
+      { name: "Vishal Mega Mart", board: "Mainboard", status: "Listed", price_band: "₹74 – ₹78", issue_price: 78, gmp_median: 18, open_date: "11 Dec 2026", close_date: "13 Dec 2026", listing_date: "18 Dec 2026", listing_price: 92, sector: "Retail" },
       { name: "TechNova Solutions", board: "Mainboard", status: "Open", price_band: "₹450 – ₹475", issue_price: 475, gmp_median: 85, open_date: "20 Dec 2026", close_date: "23 Dec 2026", listing_date: "28 Dec 2026", sector: "Technology" },
       { name: "GreenPower Energy", board: "Mainboard", status: "Upcoming", price_band: "₹280 – ₹300", issue_price: 300, gmp_median: 42, open_date: "25 Dec 2026", close_date: "27 Dec 2026", listing_date: "31 Dec 2026", sector: "Energy" },
       { name: "MediCare Pharma", board: "SME", status: "Open", price_band: "₹85 – ₹90", issue_price: 90, gmp_median: 25, open_date: "19 Dec 2026", close_date: "21 Dec 2026", listing_date: "26 Dec 2026", sector: "Healthcare" },
@@ -861,6 +1344,68 @@
     }
 
     async function loadIpoData() {
+      // Show skeleton loaders initially
+      const tbody = document.getElementById("ipo-tbody");
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr class="skeleton-row">
+            <td class="skeleton-cell company"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+          </tr>
+          <tr class="skeleton-row">
+            <td class="skeleton-cell company"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+          </tr>
+          <tr class="skeleton-row">
+            <td class="skeleton-cell company"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+          </tr>
+          <tr class="skeleton-row">
+            <td class="skeleton-cell company"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+          </tr>
+          <tr class="skeleton-row">
+            <td class="skeleton-cell company"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+            <td class="skeleton-cell"></td>
+          </tr>
+        `;
+      }
+
       try {
         const res = await fetch("https://gmptoday.in/api/gmp.json");
         if (!res.ok) throw new Error();
@@ -873,6 +1418,8 @@
           issue_price: (() => { const m = (item.price_band || '').toString().match(/(\d+(?:\.\d+)?)/g); return m ? Number(m[m.length-1]) : (Number(item.issue_price) || 0); })(),
           gmp_median: (item.gmp_median !== undefined && item.gmp_median !== null && item.gmp_median !== '') ? Number(item.gmp_median) : null,
           open_date: item.open_date, close_date: item.close_date, listing_date: item.listing_date,
+          listing_price: item.listing_price !== undefined && item.listing_price !== null && item.listing_price !== '' ? Number(item.listing_price) : undefined,
+          lot_size: item.lot_size !== undefined && item.lot_size !== null && item.lot_size !== '' ? Number(item.lot_size) : undefined,
           sector: inferSector(item.name || item.slug || "", item.type || item.category || "")
         }));
 
@@ -880,6 +1427,9 @@
         const uniqueFallbacks = fallbackData.filter(f => {
            let match = false;
            existingNames.forEach(n => { if(n.includes(f.name.toLowerCase()) || f.name.toLowerCase().includes(n)) match = true; });
+           // Always keep fallback IPOs that have listing_price (historical Listed IPOs)
+           // because API data doesn't include listing_price which is required for rendering
+           if (f.listing_price !== undefined && f.listing_price !== null) return true;
            return !match;
         });
 
@@ -908,6 +1458,17 @@
         return dateA - dateB;
       });
 
+      // Recalculate status based on listing date (API may have outdated status)
+      allIpos.forEach(ipo => {
+        if (ipo.listing_date) {
+          const listingDate = parseDateNormalized(ipo.listing_date);
+          const now = new Date().getTime();
+          if (listingDate !== Infinity && listingDate <= now) {
+            ipo.status = "Listed";
+          }
+        }
+      });
+
       // Generate historical GMP data for sparklines (simulated based on current GMP)
       allIpos.forEach(ipo => {
         if (ipo.gmp_median !== null && ipo.gmp_median !== undefined) {
@@ -924,6 +1485,13 @@
     // ==========================================
     function renderHeatmap() {
       window.heatmapGenerated = true;
+
+      // Hide loading spinner and show content
+      const loading = document.getElementById('heatmap-loading');
+      const content = document.getElementById('heatmap-content');
+      if (loading) loading.style.display = 'none';
+      if (content) content.style.display = 'block';
+
       const grid = document.getElementById('heatmap-grid');
       const summary = document.getElementById('sector-summary');
       if (!grid || !summary) return;
@@ -1041,6 +1609,13 @@ let ipoSectorFilter = null;
     function renderWatchlist() {
       const container = document.getElementById('watchlist-items');
       const emptyState = document.getElementById('watchlist-empty');
+
+      // Hide loading spinner and show content
+      const loading = document.getElementById('watchlist-loading');
+      const content = document.getElementById('watchlist-content');
+      if (loading) loading.style.display = 'none';
+      if (content) content.style.display = 'block';
+
       if (!container) return;
 
       if (watchlist.length === 0) {
@@ -1267,6 +1842,11 @@ let ipoSectorFilter = null;
         const isWatched = watchlist.includes(ipo.name);
         const starIcon = isWatched ? '⭐' : '☆';
 
+        // Skip Listed IPOs without listing_price (API data may have listing_date but no listing_price)
+        if (ipo.status === "Listed" && (ipo.listing_price === undefined || ipo.listing_price === null)) {
+          return;
+        }
+
         if (ipo.status === "Listed") {
           const gainRs = ipo.listing_price - ipo.issue_price;
           const gainPct = ((gainRs / ipo.issue_price) * 100).toFixed(1);
@@ -1310,14 +1890,14 @@ let ipoSectorFilter = null;
             const trend = calculateTrend(ipo.gmp_history);
             const trendClass = trend > 0.5 ? 'up' : (trend < -0.5 ? 'down' : 'flat');
             const trendText = trend > 0.5 ? '↑' : (trend < -0.5 ? '↓' : '→');
-            sparklineHtml = `<td><div class="sparkline-wrap" id="sparkline-${ipo.name.replace(/[^a-zA-Z0-9]/g, '_')}"></div><span class="sparkline-trend ${trendClass}">${trendText} ${Math.abs(trend).toFixed(1)}%</span></td>`;
+            sparklineHtml = `<td><div class="sparkline-wrap" id="sparkline-${ipo.name.replace(/[^a-zA-Z0-9]/g, '_')}" data-trend="${trendText} ${Math.abs(trend).toFixed(1)}%" data-trend-class="${trendClass}"></div></td>`;
           }
 
           dHtml += `<tr>
             <td><div class="company-name" style="color:var(--primary);">${ipo.name} <button class="action-btn" onclick="toggleWatchlist('${ipo.name.replace(/'/g, "\\'")}')" style="font-size:1rem;padding:0.1rem 0.3rem;background:none;border:none;cursor:pointer;">${starIcon}</button></div><div class="company-sub">${ipo.board}</div></td>
             <td><span class="badge ${sCls}">${ipo.status}</span></td>
             <td>${ipo.price_band}</td>
-            <td><span class="${gCls}">${hasGmp ? '₹'+ipo.gmp_median : 'TBA'}</span></td>
+            <td><span class="${gCls}">${hasGmp ? '₹'+String(ipo.gmp_median).replace(/,/g, '') : 'TBA'}</span></td>
             <td><span class="${gCls}">${hasGmp ? (gainPct>=0?'+':'')+gainPct+'%' : '—'}</span></td>
             ${sparklineHtml}
             <td>
@@ -1333,7 +1913,10 @@ let ipoSectorFilter = null;
           // Mobile sparkline
           let mobileSparkline = '';
           if (hasGmp && ipo.gmp_history && ipo.gmp_history.length) {
-            mobileSparkline = `<div class="sparkline-wrap" id="sparkline-m-${ipo.name.replace(/[^a-zA-Z0-9]/g, '_')}"></div>`;
+            const trend = calculateTrend(ipo.gmp_history);
+            const trendClass = trend > 0.5 ? 'up' : (trend < -0.5 ? 'down' : 'flat');
+            const trendText = trend > 0.5 ? '↑' : (trend < -0.5 ? '↓' : '→');
+            mobileSparkline = `<div class="sparkline-wrap" id="sparkline-m-${ipo.name.replace(/[^a-zA-Z0-9]/g, '_')}" data-trend="${trendText} ${Math.abs(trend).toFixed(1)}%" data-trend-class="${trendClass}"></div>`;
           }
 
           mHtml += `<div class="m-row">
@@ -1349,7 +1932,7 @@ let ipoSectorFilter = null;
             <div class="m-right">
               <span class="badge ${sCls}">${ipo.status}</span>
               ${cd.text !== "Closed" ? `<div class="countdown ${cd.state}">${cd.text}</div>` : ''}
-              <div class="m-text">GMP: <strong class="${gCls}">${hasGmp ? '₹'+ipo.gmp_median + (gainPct ? ` (${gainPct>=0?'+':''}${gainPct}%)` : '') : 'TBA'}</strong></div>
+              <div class="m-text">GMP: <strong class="${gCls}">${hasGmp ? '₹'+String(ipo.gmp_median).replace(/,/g, '') + (gainPct ? ` (${gainPct>=0?'+':''}${gainPct}%)` : '') : 'TBA'}</strong></div>
               <button class="action-btn" onclick="loadToCalc(${ipo.issue_price}, ${hasGmp ? ipo.gmp_median : 0}, '${ipo.board}', null, false)" style="width:100%;min-height:44px;">Calc</button>
             </div>
           </div>`;
@@ -1387,6 +1970,10 @@ let ipoSectorFilter = null;
         sparklineCharts[elementId].destroy();
       }
 
+      // Remove any existing trend badge before rendering
+      const existingTrend = el.querySelector('.sparkline-trend');
+      if (existingTrend) existingTrend.remove();
+
       const isPositive = data[data.length - 1] >= data[0];
       const strokeColor = isPositive ? 'rgba(16, 185, 129, 0.9)' : 'rgba(239, 68, 68, 0.9)';
       const fillColor = isPositive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
@@ -1411,6 +1998,16 @@ let ipoSectorFilter = null;
 
       const u = new uPlot(opts, [Array.from({length: data.length}, (_, i) => i), data], el);
       sparklineCharts[elementId] = u;
+
+      // Add trend badge after chart is rendered
+      const trendText = el.dataset.trend;
+      const trendClass = el.dataset.trendClass;
+      if (trendText && trendClass) {
+        const trendSpan = document.createElement('span');
+        trendSpan.className = `sparkline-trend ${trendClass}`;
+        trendSpan.textContent = trendText;
+        el.appendChild(trendSpan);
+      }
     }
 
     function loadToCalc(price, gmp, board, exactLotSize, isListed) {
@@ -1538,6 +2135,50 @@ let ipoSectorFilter = null;
       const loader = document.getElementById("subs-loading");
       const tableContainer = document.getElementById("subs-table-container");
 
+      // Show skeleton rows initially
+      tbody.innerHTML = `
+        <tr class="skeleton-row">
+          <td class="skeleton-cell company"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+        </tr>
+        <tr class="skeleton-row">
+          <td class="skeleton-cell company"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+        </tr>
+        <tr class="skeleton-row">
+          <td class="skeleton-cell company"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+        </tr>
+        <tr class="skeleton-row">
+          <td class="skeleton-cell company"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+        </tr>
+        <tr class="skeleton-row">
+          <td class="skeleton-cell company"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+          <td class="skeleton-cell"></td>
+        </tr>
+      `;
+
       try {
         const res = await fetch("https://ipos.markets/api/v1/subscription");
         if (!res.ok) throw new Error("API error");
@@ -1575,6 +2216,13 @@ let ipoSectorFilter = null;
     // ==========================================
     function generateMarketData() {
       window.marketGenerated = true;
+
+      // Show skeleton loaders initially
+      const marketLoading = document.getElementById('market-loading');
+      const marketDashboard = document.getElementById('market-dashboard');
+      if (marketLoading) marketLoading.style.display = 'none';
+      if (marketDashboard) marketDashboard.style.display = 'block';
+
       const today = new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
       document.getElementById('market-date-1').textContent = today;
       document.getElementById('market-date-2').textContent = today;
@@ -1638,6 +2286,10 @@ let ipoSectorFilter = null;
       const loader = document.getElementById("news-loading");
       const grid = document.getElementById("news-grid");
 
+      // Hide skeleton loaders
+      const skeletons = grid.querySelectorAll('.skeleton-news');
+      skeletons.forEach(s => s.style.display = 'none');
+
       try {
         const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.livemint.com%2Frss%2Fmarkets");
         if (!res.ok) throw new Error();
@@ -1683,10 +2335,468 @@ let ipoSectorFilter = null;
       }
     }
 
+    // ==========================================
+    // 0. THEME TOGGLE
+    // ==========================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isLight = html.dataset.theme === 'light';
+      html.dataset.theme = isLight ? '' : 'light';
+      localStorage.setItem('theme', html.dataset.theme);
+      document.getElementById('theme-icon-sun').style.display = isLight ? 'none' : 'block';
+      document.getElementById('theme-icon-moon').style.display = isLight ? 'block' : 'none';
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      const html = document.documentElement;
+
+      if (savedTheme) {
+        html.dataset.theme = savedTheme;
+      } else if (prefersLight) {
+        html.dataset.theme = 'light';
+      }
+
+      const isLight = html.dataset.theme === 'light';
+      document.getElementById('theme-icon-sun').style.display = isLight ? 'block' : 'none';
+      document.getElementById('theme-icon-moon').style.display = isLight ? 'none' : 'block';
+    }
+
+    // ==========================================
+    // AUTO-REFRESH FUNCTIONALITY
+    // ==========================================
+    const AUTO_REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
+    let refreshTimer = null;
+    let refreshProgressTimer = null;
+
+    function startAutoRefresh() {
+      // Clear any existing timers
+      stopAutoRefresh();
+
+      // Initial update
+      updateRefreshIndicator();
+
+      // Progress bar animation
+      let progress = 100;
+      const progressBar = document.getElementById('refresh-progress');
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        progressBar.style.transition = 'none';
+        // Force reflow
+        progressBar.offsetHeight;
+        progressBar.style.transition = `width ${AUTO_REFRESH_INTERVAL / 1000}s linear`;
+        progressBar.style.width = '0%';
+      }
+
+      refreshTimer = setInterval(() => {
+        refreshAllViews();
+      }, AUTO_REFRESH_INTERVAL);
+
+      // Update progress bar every second
+      refreshProgressTimer = setInterval(() => {
+        progress = Math.max(0, progress - (100 / (AUTO_REFRESH_INTERVAL / 1000)));
+        const bar = document.getElementById('refresh-progress');
+        if (bar) {
+          bar.style.transition = 'none';
+          bar.style.width = `${progress}%`;
+        }
+      }, 1000);
+    }
+
+    function stopAutoRefresh() {
+      if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+      }
+      if (refreshProgressTimer) {
+        clearInterval(refreshProgressTimer);
+        refreshProgressTimer = null;
+      }
+    }
+
+    function updateRefreshIndicator() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const statusEl = document.getElementById('last-updated');
+      if (statusEl) statusEl.textContent = `${timeStr}`;
+      const statusText = document.getElementById('refresh-status');
+      if (statusText) statusText.innerHTML = `Last updated: <strong>${timeStr}</strong>`;
+    }
+
+    function setRefreshState(refreshing) {
+      const btn = document.getElementById('manual-refresh-btn');
+      const icon = document.getElementById('refresh-spin-icon');
+      if (btn) {
+        if (refreshing) {
+          btn.disabled = true;
+          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin" style="animation: spin 1s linear infinite;"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Refreshing...</span>';
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="refresh-spin-icon"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg><span>Refresh</span>';
+        }
+      }
+    }
+
+    async function manualRefresh() {
+      setRefreshState(true);
+      await refreshAllViews();
+      setRefreshState(false);
+      updateRefreshIndicator();
+      // Reset progress bar
+      const progressBar = document.getElementById('refresh-progress');
+      if (progressBar) {
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '100%';
+        progressBar.offsetHeight;
+        progressBar.style.transition = `width ${AUTO_REFRESH_INTERVAL / 1000}s linear`;
+        progressBar.style.width = '0%';
+      }
+    }
+
+    async function refreshAllViews() {
+      const activeView = document.querySelector('.view-section.active');
+      const viewId = activeView ? activeView.id.replace('view-', '') : 'ipo';
+
+      try {
+        // Always refresh IPO data as it's the core
+        await loadIpoData();
+
+        // Refresh current view data if needed
+        if (viewId === 'subs') {
+          window.subsGenerated = false;
+          await fetchLiveSubsData();
+        } else if (viewId === 'news') {
+          window.newsGenerated = false;
+          await fetchLiveNewsData();
+        } else if (viewId === 'market') {
+          window.marketGenerated = false;
+          generateMarketData();
+        } else if (viewId === 'heatmap') {
+          window.heatmapGenerated = false;
+          renderHeatmap();
+        } else if (viewId === 'watchlist') {
+          renderWatchlist();
+        }
+      } catch (err) {
+        console.error('Auto-refresh failed:', err);
+      }
+    }
+
+        // ==========================================
+    // IPO COMPARISON MODAL
+    // ==========================================
+    function openCompareModal() {
+      const modal = document.getElementById('compare-modal');
+      if (!modal) return;
+
+      // Populate dropdowns with IPO data
+      const dropdowns = [
+        document.getElementById('compare-ipo-1'),
+        document.getElementById('compare-ipo-2'),
+        document.getElementById('compare-ipo-3')
+      ];
+
+      dropdowns.forEach(dropdown => {
+        const currentValue = dropdown.value;
+        dropdown.innerHTML = '<option value="">Select IPO...</option>';
+        allIpos.forEach(ipo => {
+          const option = document.createElement('option');
+          option.value = ipo.name;
+          option.textContent = ipo.name;
+          dropdown.appendChild(option);
+        });
+        // Restore selection if still valid
+        if (currentValue && Array.from(dropdown.options).some(opt => opt.value === currentValue)) {
+          dropdown.value = currentValue;
+        }
+      });
+
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compare-modal');
+      if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    }
+
+    function renderComparison() {
+      const values = [
+        document.getElementById('compare-ipo-1').value,
+        document.getElementById('compare-ipo-2').value,
+        document.getElementById('compare-ipo-3').value
+      ].filter(v => v);
+
+      const container = document.getElementById('comparison-results');
+      if (!container) return;
+
+      if (values.length < 2) {
+        container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Select at least 2 IPOs to compare</p>';
+        return;
+      }
+
+      const selectedIPOs = values.map(name => allIpos.find(ipo => ipo.name === name)).filter(Boolean);
+
+      const fields = [
+        { key: 'name', label: 'Company', format: v => `<strong>${v}</strong>` },
+        { key: 'board', label: 'Board', format: v => `<span class="tag tag-${v.toLowerCase()}">${v}</span>` },
+        { key: 'status', label: 'Status', format: v => `<span class="status-chip status-${v.toLowerCase()}">${v}</span>` },
+        { key: 'price_band', label: 'Price Band', format: v => v },
+        { key: 'issue_price', label: 'Issue Price', format: v => `₹${v}` },
+        { key: 'gmp_median', label: 'GMP (₹)', format: v => v !== null && v !== undefined ? `<span class="${v > 0 ? 'positive' : v < 0 ? 'negative' : ''}">₹${v}</span>` : '—' },
+        { key: 'est_gain', label: 'Est. Gain %', format: v => v !== null && v !== undefined ? `<span class="${v > 0 ? 'positive' : v < 0 ? 'negative' : ''}">${v > 0 ? '+' : ''}${v}%</span>` : '—' },
+        { key: 'open_date', label: 'Open Date', format: v => v },
+        { key: 'close_date', label: 'Close Date', format: v => v },
+        { key: 'listing_date', label: 'Listing Date', format: v => v },
+        { key: 'sector', label: 'Sector', format: v => v }
+      ];
+
+      let html = '<div style="overflow-x:auto;"><table class="comparison-table" style="width:100%; border-collapse:collapse; font-size:0.875rem;">';
+      html += '<thead><tr style="border-bottom:2px solid var(--border);">';
+      html += '<th style="text-align:left; padding:0.75rem; font-weight:600; color:var(--text-muted);">Metric</th>';
+      selectedIPOs.forEach(ipo => {
+        html += `<th style="text-align:left; padding:0.75rem; font-weight:600;">${ipo.name}</th>`;
+      });
+      html += '</tr></thead><tbody>';
+
+      fields.forEach(field => {
+        html += '<tr style="border-bottom:1px solid var(--border);">';
+        html += `<td style="padding:0.75rem; font-weight:500; color:var(--text-muted);">${field.label}</td>`;
+        selectedIPOs.forEach(ipo => {
+          const value = ipo[field.key];
+          const formatted = field.format(value);
+          html += `<td style="padding:0.75rem;">${formatted}</td>`;
+        });
+        html += '</tr>';
+      });
+
+      html += '</tbody></table></div>';
+      container.innerHTML = html;
+    }
+
+    // ==========================================
+    // COMMAND PALETTE & KEYBOARD SHORTCUTS
+    // ==========================================
+    let commandPaletteOpen = false;
+    let commandPaletteSelectedIndex = 0;
+    let commandPaletteFilteredCommands = [];
+
+    const commandPaletteCommands = [
+      { id: 'view-ipo', title: 'Go to IPO Dashboard', desc: 'View IPO GMP data and listings', keys: ['1'], action: () => switchView('ipo', document.querySelector('[data-view="ipo"]')) },
+      { id: 'view-subs', title: 'Go to Subscription Data', desc: 'View live subscription statistics', keys: ['2'], action: () => switchView('subs', document.querySelector('[data-view="subs"]')) },
+      { id: 'view-market', title: 'Go to Market Data', desc: 'View FII/DII flows and block deals', keys: ['3'], action: () => switchView('market', document.querySelector('[data-view="market"]')) },
+      { id: 'view-news', title: 'Go to Live News', desc: 'View latest market news from LiveMint', keys: ['4'], action: () => switchView('news', document.querySelector('[data-view="news"]')) },
+      { id: 'view-heatmap', title: 'Go to Sector Heatmap', desc: 'View sector performance heatmap', keys: ['5'], action: () => switchView('heatmap', document.querySelector('[data-view="heatmap"]')) },
+      { id: 'view-watchlist', title: 'Go to Watchlist', desc: 'View your tracked IPOs', keys: ['6'], action: () => switchView('watchlist', document.querySelector('[data-view="watchlist"]')) },
+      { id: 'toggle-theme', title: 'Toggle Theme', desc: 'Switch between light and dark mode', keys: ['T'], action: toggleTheme },
+      { id: 'refresh-data', title: 'Refresh All Data', desc: 'Manually refresh all views', keys: ['R'], action: manualRefresh },
+      { id: 'open-compare', title: 'Compare IPOs', desc: 'Open IPO comparison tool', keys: ['C'], action: openCompareModal },
+      { id: 'search-ipos', title: 'Search IPOs', desc: 'Focus search input in IPO dashboard', keys: ['/'], action: () => { document.getElementById('search-input')?.focus(); } },
+      { id: 'calc-profit', title: 'Open Profit Calculator', desc: 'Calculate potential IPO gains', keys: [], action: () => { document.getElementById('calc-investment')?.focus(); } },
+      { id: 'clear-watchlist', title: 'Clear Watchlist', desc: 'Remove all IPOs from watchlist', keys: [], action: () => { if(confirm('Clear entire watchlist?')) { watchlist = []; localStorage.setItem('ipoWatchlist', '[]'); renderWatchlist(); } } },
+      { id: 'export-data', title: 'Export Data', desc: 'Export current view data (coming soon)', keys: [], action: () => alert('Export feature coming soon!') },
+    ];
+
+    function openCommandPalette() {
+      const overlay = document.getElementById('command-palette');
+      const input = document.getElementById('command-palette-input');
+      const list = document.getElementById('command-palette-list');
+      if (!overlay || !input || !list) return;
+
+      commandPaletteOpen = true;
+      commandPaletteSelectedIndex = 0;
+      commandPaletteFilteredCommands = [...commandPaletteCommands];
+      overlay.style.display = 'flex';
+      input.value = '';
+      renderCommandPaletteList();
+      input.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCommandPalette() {
+      const overlay = document.getElementById('command-palette');
+      if (!overlay) return;
+      commandPaletteOpen = false;
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function renderCommandPaletteList() {
+      const list = document.getElementById('command-palette-list');
+      if (!list) return;
+
+      list.innerHTML = '';
+      let currentSection = '';
+
+      commandPaletteFilteredCommands.forEach((cmd, index) => {
+        const section = cmd.id.split('-')[0];
+        if (section !== currentSection) {
+          currentSection = section;
+          const sectionEl = document.createElement('div');
+          sectionEl.className = 'command-palette-section';
+          sectionEl.textContent = section.charAt(0).toUpperCase() + section.slice(1);
+          list.appendChild(sectionEl);
+        }
+
+        const item = document.createElement('div');
+        item.className = 'command-palette-item' + (index === commandPaletteSelectedIndex ? ' selected' : '');
+        item.dataset.index = index;
+
+        const keysHtml = cmd.keys.map(k => `<kbd class="command-palette-key">${k}</kbd>`).join('');
+
+        item.innerHTML = `
+          <div class="command-palette-item-content">
+            <div class="command-palette-item-title">${cmd.title}</div>
+            <div class="command-palette-item-desc">${cmd.desc}</div>
+          </div>
+          <div class="command-palette-item-keys">${keysHtml}</div>
+        `;
+
+        item.addEventListener('click', () => {
+          commandPaletteSelectedIndex = index;
+          executeCommand(cmd);
+        });
+
+        list.appendChild(item);
+      });
+
+      if (commandPaletteFilteredCommands.length === 0) {
+        list.innerHTML = '<div class="command-palette-empty">No commands found</div>';
+      }
+
+      // Scroll selected into view
+      const selected = list.querySelector('.command-palette-item.selected');
+      if (selected) selected.scrollIntoView({ block: 'nearest' });
+    }
+
+    function filterCommandPalette(query) {
+      const lowerQuery = query.toLowerCase();
+      if (!lowerQuery) {
+        commandPaletteFilteredCommands = [...commandPaletteCommands];
+      } else {
+        commandPaletteFilteredCommands = commandPaletteCommands.filter(cmd =>
+          cmd.title.toLowerCase().includes(lowerQuery) ||
+          cmd.desc.toLowerCase().includes(lowerQuery) ||
+          cmd.keys.some(k => k.toLowerCase().includes(lowerQuery))
+        );
+      }
+      commandPaletteSelectedIndex = 0;
+      renderCommandPaletteList();
+    }
+
+    function executeCommand(cmd) {
+      try {
+        cmd.action();
+      } catch (e) {
+        console.error('Command execution failed:', e);
+      }
+      closeCommandPalette();
+    }
+
+    function handleCommandPaletteKeydown(e) {
+      if (!commandPaletteOpen) return;
+
+      const items = document.querySelectorAll('.command-palette-item');
+
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          commandPaletteSelectedIndex = Math.min(commandPaletteSelectedIndex + 1, commandPaletteFilteredCommands.length - 1);
+          renderCommandPaletteList();
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          commandPaletteSelectedIndex = Math.max(commandPaletteSelectedIndex - 1, 0);
+          renderCommandPaletteList();
+          break;
+        case 'Enter':
+          e.preventDefault();
+          if (commandPaletteFilteredCommands[commandPaletteSelectedIndex]) {
+            executeCommand(commandPaletteFilteredCommands[commandPaletteSelectedIndex]);
+          }
+          break;
+        case 'Escape':
+          e.preventDefault();
+          closeCommandPalette();
+          break;
+      }
+    }
+
+    function handleGlobalKeydown(e) {
+      // Don't intercept if typing in an input/textarea/select
+      const active = document.activeElement;
+      const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT');
+      const isCommandPaletteInput = active && active.id === 'command-palette-input';
+
+      // Cmd/Ctrl + K to open command palette
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (commandPaletteOpen) {
+          closeCommandPalette();
+        } else {
+          openCommandPalette();
+        }
+        return;
+      }
+
+      // Escape to close modals
+      if (e.key === 'Escape') {
+        if (commandPaletteOpen) {
+          closeCommandPalette();
+          return;
+        }
+        const compareModal = document.getElementById('compare-modal');
+        if (compareModal && compareModal.style.display === 'flex') {
+          closeCompareModal();
+          return;
+        }
+        // Close any other modals
+        document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
+        document.body.style.overflow = '';
+        return;
+      }
+
+      // If command palette is open, let it handle keys
+      if (commandPaletteOpen) {
+        handleCommandPaletteKeydown(e);
+        return;
+      }
+
+      // If typing in an input, don't trigger global shortcuts (except escape handled above)
+      if (isInput && !isCommandPaletteInput) return;
+
+      // Global shortcuts
+      switch (e.key.toLowerCase()) {
+        case '1': e.preventDefault(); switchView('ipo', document.querySelector('[data-view="ipo"]')); break;
+        case '2': e.preventDefault(); switchView('subs', document.querySelector('[data-view="subs"]')); break;
+        case '3': e.preventDefault(); switchView('market', document.querySelector('[data-view="market"]')); break;
+        case '4': e.preventDefault(); switchView('news', document.querySelector('[data-view="news"]')); break;
+        case '5': e.preventDefault(); switchView('heatmap', document.querySelector('[data-view="heatmap"]')); break;
+        case '6': e.preventDefault(); switchView('watchlist', document.querySelector('[data-view="watchlist"]')); break;
+        case 't': e.preventDefault(); toggleTheme(); break;
+        case 'r': e.preventDefault(); manualRefresh(); break;
+        case 'c': e.preventDefault(); openCompareModal(); break;
+        case '/': e.preventDefault(); document.getElementById('search-input')?.focus(); break;
+      }
+    }
+
+    // Attach event listeners
+    document.addEventListener('keydown', handleGlobalKeydown);
+    document.getElementById('command-palette-input')?.addEventListener('input', (e) => filterCommandPalette(e.target.value));
+    document.getElementById('command-palette-overlay')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeCommandPalette();
+    });
+
     // INIT
+    initTheme();
     loadIpoData();
     calcProfit();
     initAlertSettings();
+    startAutoRefresh();
 
     // Check alerts every 30 minutes
     setInterval(checkAlerts, 30 * 60 * 1000);
